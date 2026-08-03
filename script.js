@@ -15,6 +15,7 @@ class Terminal {
       skills: "List my technical skills",
       work: "Show my work history",
       projects: "View my projects",
+      writing: "Read my blog posts",
       clear: "Clear the terminal",
     };
 
@@ -111,6 +112,10 @@ class Terminal {
       case "projects":
         await this.showProjects();
         break;
+      case "writing":
+      case "blog":
+        await this.showWriting();
+        break;
       case "clear":
         this.clearTerminal();
         break;
@@ -132,140 +137,30 @@ class Terminal {
   }
 
   async showAbout() {
-    const welcomeLines = [
-      "Portfolio v1.0.0 loaded successfully.",
-      "(forever) A student with a strong passion for computers and a desire to change the world.",
-      "Account: Sid Premkumar",
-      "Location: New York, NY",
-      "",
-      {
-        type: "image",
-        src: "images/linkedin-dp.jpeg",
-        alt: "Sid Premkumar",
-      },
-      "Type 'help' to see available commands.",
-      "**-----------------------------------**",
-      "**skills** - View Technical Skills",
-      "**work** - View Work History",
-      "**projects** - View Projects",
-      "**clear** - Clear the terminal",
-      "**-----------------------------------**",
-    ];
-
-    await this.typeLines(welcomeLines);
+    await this.typeLines(Terminal.welcomeLines());
   }
 
   async showSkills() {
-    const skills = [
-      "**Infrastructure**",
-      "------------",
-      {
-        type: "image",
-        src: "images/kuberentes-logo.png",
-        alt: "Kubernetes Logo",
-      },
-      "• Kubernetes - Container orchestration and deployment",
-      "• Terraform - Infrastructure as Code",
-      "• AWS Services:",
-      "  - Virtual Private Cloud (VPC)",
-      "  - CloudFormation",
-      "  - Elastic Compute Cloud (EC2)",
-      "  - Elastic Kubernetes Service (EKS)",
-      "  - Elastic Container Service (ECS)",
-      "  - And many more AWS services",
-      "",
-      "**Languages**",
-      "---------",
-      {
-        type: "image",
-        src: "images/typescript-logo.png",
-        alt: "TypeScript Logo",
-      },
-      "• Golang - Backend services & CLI tools",
-      "• TypeScript - Full-stack development",
-      "• Python - Automation & Data Processing",
-      "• C# - .NET Applications",
-      "",
-      "**Frameworks & Technologies**",
-      "----------------------",
-      "• Kafka - Event streaming & message queues",
-      "• Prisma - Next-generation ORM",
-      "• NextJS - React framework for production",
-      "• React - Frontend development",
-      "• React Native - Mobile development",
-      "",
-    ];
-
-    await this.typeLines(skills);
+    const lines = [];
+    for (const group of window.SITE_CONTENT.skills) {
+      lines.push(`**${group.category}**`, "------------");
+      for (const item of group.items) lines.push(`\u2022 ${item}`);
+      lines.push("");
+    }
+    await this.typeLines(lines);
   }
 
   async showWork() {
-    const workHistory = [
-      {
-        title: "**CO-FOUNDER/CTO**",
-        company: "**LYTIX**",
-        location: "New York",
-        period: "January 2024 - Present",
-        image: {
-          type: "image",
-          src: "images/lytix_logo.jpeg",
-          alt: "Lytix Logo",
-        },
-        details: [
-          "• Part of the Y Combinator W24 batch to build a product from scratch",
-          "• Designed and built out a LLM observability product that scaled up to handle 400,000+ messages per day at peak",
-          "• Built out a micro service framework using Kubernetes (EKS) and Kafka (Strimzi) to automatically adapt to different levels of traffic",
-          "• Led exploratory calls with prospects, along with the setup and support of customers",
-        ],
-      },
-      {
-        title: "**SOFTWARE ENGINEER 4**",
-        company: "**TITAN**",
-        location: "New York",
-        period: "July 2022 - January 2024",
-        image: {
-          type: "image",
-          src: "images/titan_invest_logo.jpeg",
-          alt: "Titan Logo",
-        },
-        details: [
-          "• Launched a new investment strategy which is used by over 3000 clients and moved over $2 million dollars in funds",
-          "• Led a migration from EC2 to ECS while supporting 55,000 active clients",
-          "• Implemented DDOS protection that has significantly reduced the number of incidents",
-          "• Update internal network to support best AWS practices (subnet isolation, robust security groups, IAM role permission scoping etc.)",
-        ],
-      },
-      {
-        title: "**SENIOR SOFTWARE ENGINEER**",
-        company: "**BASTIONZERO**",
-        location: "New York",
-        period: "January 2021 - June 2022",
-        image: {
-          type: "image",
-          src: "images/bastionzero_logo.jpeg",
-          alt: "BastionZero Logo",
-        },
-        details: [
-          "• Fully rearchitect infrastructure to enable the product to dynamically scale",
-          "• Led a team of 4 engineers to successfully migrate from EC2/CloudFormation to EKS/Terraform",
-          "• Managed several engineers, and coordinated their projects and successful delivery",
-          "• Designed and built a Kubernetes product that tunneled requests through a Bastion",
-          "• Led the technical aspects of the onboarding and integration process of new customers",
-          "• Represented the technical team in sales calls for prospective customers, as well as in support requests for pre-existing customers",
-        ],
-      },
-    ];
-
-    // Reverse the array to show oldest experience first
-    for (const job of [...workHistory].reverse()) {
+    // Oldest first, like a changelog
+    for (const job of [...window.SITE_CONTENT.work].reverse()) {
       await this.typeLines([
         "",
-        job.image,
-        `${job.title} @ ${job.company}`,
-        `📍 ${job.location}`,
-        `⏰ ${job.period}`,
+        { type: "image", src: job.image, alt: `${job.company} Logo` },
+        `**${job.title.toUpperCase()}** @ **${job.company.toUpperCase()}**`,
+        `\ud83d\udccd ${job.location}`,
+        `\u23f0 ${job.period}${job.extra ? " \u00b7 " + job.extra : ""}`,
         "",
-        ...job.details,
+        ...job.details.map((d) => `\u2022 ${d}`),
         "",
         "-----------------------------------",
       ]);
@@ -273,84 +168,67 @@ class Terminal {
   }
 
   async showProjects() {
-    const projects = [
-      {
-        title: "**Optimodel**",
-        org: "Lytix-Labs",
-        description: "Guards and protection agnostic to your model or provider",
-        tech: "Python",
-        stats: "36 stars, 1 fork",
-        github: "https://github.com/Lytix-Labs/optimodel",
-      },
-      {
-        title: "**HNews**",
-        description:
-          "Open source hacker news iOS and Android client written in ReactNative",
-        tech: "TypeScript, React Native",
-        stats: "11 stars",
-        github: "https://github.com/sidpremkumar/hnews",
-      },
-      {
-        title: "**pd2slack**",
-        description: "Sync PagerDuty OnCall with Slack UserGroups",
-        tech: "Python",
-        stats: "3 stars",
-        github: "https://github.com/sidpremkumar/pd2slack",
-      },
-      {
-        title: "**Sync2Jira**",
-        org: "release-engineering",
-        description:
-          "Service to sync upstream Tickets/PR's with downstream JIRA tickets!",
-        tech: "Python",
-        stats: "12 stars, 24 forks",
-        github: "https://github.com/release-engineering/Sync2Jira",
-      },
-      {
-        title: "**Fancy**",
-        description: "How smart is your music?",
-        tech: "Python",
-        github: "https://github.com/sidpremkumar/fancy",
-      },
-      {
-        title: "**Woof-Are-You**",
-        description: "Have you ever wondered what type of dog you are?",
-        tech: "Python",
-        stats: "2 stars",
-        github: "https://github.com/sidpremkumar/woof-are-you",
-        // image: {
-        //   type: "image",
-        //   src: "images/woofareyou.jpeg",
-        //   alt: "Woof Are You",
-        // },
-      },
-    ];
-
     await this.typeText("**My Open Source Projects**");
     await this.typeText("----------------------");
     await this.typeText("");
 
-    for (const project of projects) {
+    for (const project of window.SITE_CONTENT.projects) {
       const lines = [
-        `${project.title}${project.org ? ` (${project.org})` : ""}`,
+        `**${project.name}**`,
         project.description,
-      ];
-
-      if (project.image) {
-        lines.push(project.image);
-      }
-
-      lines.push(
-        `🛠️  ${project.tech}`,
-        project.stats ? `⭐ ${project.stats}` : "",
-        `🔗 GitHub: ${project.github}`,
+        `\ud83d\udee0\ufe0f  ${project.lang}${project.stars ? ` \u00b7 \u2b50 ${project.stars}` : ""}`,
+        `\ud83d\udd17 GitHub: ${project.url}`,
         "",
         "-----------------------------------",
-        ""
-      );
-
+        "",
+      ];
       await this.typeLines(lines);
     }
+  }
+
+  async showWriting() {
+    await this.typeText("**Writing**");
+    await this.typeText("----------------------");
+    await this.typeText("");
+
+    for (const post of window.getWritingByDate()) {
+      await this.typeLines([
+        `**${post.title}**`,
+        `\ud83d\udcc5 ${post.date} \u00b7 ${post.domain}`,
+        post.description || "",
+        `\ud83d\udd17 ${post.url}`,
+        "",
+      ]);
+    }
+    for (const siteGroup of window.SITE_CONTENT.writing) {
+      if (siteGroup.allPostsUrl) {
+        await this.typeText(
+          `All posts on ${siteGroup.site}: ${siteGroup.allPostsUrl}`
+        );
+      }
+    }
+  }
+
+  // Shared welcome/about lines built from SITE_CONTENT
+  static welcomeLines() {
+    const about = window.SITE_CONTENT.about;
+    return [
+      "Portfolio v2.0.0 loaded successfully.",
+      about.bio,
+      `Account: ${about.name}`,
+      `Location: ${about.location}`,
+      "",
+      { type: "image", src: about.photo, alt: about.name },
+      "Type 'help' to see available commands.",
+      "**-----------------------------------**",
+      "**work** - View Work History",
+      "**projects** - View Projects",
+      "**writing** - Read Blog Posts",
+      "**skills** - View Technical Skills",
+      "**about** - View About Me",
+      "**clear** - Clear the terminal",
+      "**-----------------------------------**",
+    ];
   }
 
   clearTerminal() {
@@ -454,28 +332,7 @@ class Terminal {
     this.input.disabled = true;
     this.instantType = false;
 
-    const welcomeLines = [
-      "Portfolio v1.0.0 loaded successfully.",
-      "(forever) A student with a strong passion for computers and a desire to change the world.",
-      "Account: Sid Premkumar",
-      "Location: New York, NY",
-      "",
-      {
-        type: "image",
-        src: "images/linkedin-dp.jpeg",
-        alt: "Sid Premkumar",
-      },
-      "Type 'help' to see available commands.",
-      "**-----------------------------------**",
-      "**work** - View Work History",
-      "**projects** - View Projects",
-      "**skills** - View Technical Skills",
-      "**about** - View About Me",
-      "**clear** - Clear the terminal",
-      "**-----------------------------------**",
-    ];
-
-    await this.typeLines(welcomeLines);
+    await this.typeLines(Terminal.welcomeLines());
 
     this.isRendering = false;
     this.input.disabled = false;
@@ -515,17 +372,13 @@ class Terminal {
   }
 }
 
-// Initialize when the page loads
+// The desktop (desktop.js) instantiates the Terminal when its window is
+// first opened. Clicking inside the terminal refocuses the input.
 document.addEventListener("DOMContentLoaded", () => {
-  window.terminal = new Terminal();
-  window.terminal.initialize();
-
-  // Ensure input is always focused
-  const input = document.getElementById("terminal-input");
-  input.focus();
-
-  // Refocus input when clicking anywhere in the terminal
-  document.getElementById("terminal").addEventListener("click", () => {
-    input.focus();
+  const terminalEl = document.getElementById("terminal");
+  if (!terminalEl) return;
+  terminalEl.addEventListener("click", () => {
+    const input = document.getElementById("terminal-input");
+    if (input && !input.disabled) input.focus();
   });
 });
