@@ -41,9 +41,7 @@ window.SITE_CONTENT = {
       start: "2026-10",
       image: "images/vitalize_logo.jpeg",
       details: [
-        "Joined to lead the Platform team after Vitalize acquired Skippy",
-        "Running Skippy in-house as the AI site reliability agent that triages Vitalize's production alerts",
-        "Scaling reliability of AI-native infrastructure for the health systems Vitalize serves",
+        "Leading the infrastructure and platform team at Vitalize",
       ],
       link: {
         label: "Moving fast without breaking things: Building AI-native infrastructure for healthcare",
@@ -84,9 +82,9 @@ window.SITE_CONTENT = {
       title: "Co-Founder / CTO",
       company: "Lytix",
       location: "New York",
-      period: "January 2024 – February 2025",
+      period: "January 2024 – January 2025",
       start: "2024-01",
-      end: "2025-02",
+      end: "2025-01",
       extra: "Y Combinator W24",
       image: "images/lytix_logo.jpeg",
       details: [
