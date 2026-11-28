@@ -7,25 +7,86 @@
 window.SITE_CONTENT = {
   about: {
     name: "Sid Premkumar",
+    fullName: "Sidhartha Premkumar",
+    url: "https://sidpremkumar.com/",
     photo: "images/linkedin-dp.jpeg",
     systemSoftware: "Sid OS 15.0",
     location: "New York, NY",
-    occupation: "Co-Founder / CTO @ Lytix (YC W24)",
+    occupation: "Head of Platform @ Vitalize",
+    jobTitle: "Head of Platform",
+    employer: { name: "Vitalize", url: "https://vitalize.care" },
     builtInMemory: "A strong passion for computers",
     bio: "(forever) A student with a strong passion for computers and a desire to change the world.",
     links: [
       { label: "GitHub", url: "https://github.com/sidpremkumar", primary: true },
       { label: "LinkedIn", url: "https://www.linkedin.com/in/sid-premkumar/" },
+      { label: "YouTube", url: "https://www.youtube.com/@sidpremkumar4272" },
       { label: "Email", url: "mailto:sid.premkumar@gmail.com" },
+    ],
+    /* Profiles that identify the same person (used for schema.org sameAs). */
+    sameAs: [
+      "https://github.com/sidpremkumar",
+      "https://www.linkedin.com/in/sid-premkumar/",
+      "https://www.youtube.com/@sidpremkumar4272",
     ],
   },
 
   work: [
     {
+      title: "Head of Platform",
+      company: "Vitalize",
+      url: "https://vitalize.care",
+      location: "New York",
+      period: "October 2026 – Present",
+      start: "2026-10",
+      image: "images/vitalize_logo.jpeg",
+      details: [
+        "Joined to lead the Platform team after Vitalize acquired Skippy",
+        "Running Skippy in-house as the AI site reliability agent that triages Vitalize's production alerts",
+        "Scaling reliability of AI-native infrastructure for the health systems Vitalize serves",
+      ],
+      link: {
+        label: "Moving fast without breaking things: Building AI-native infrastructure for healthcare",
+        url: "https://vitalize.care/blog/moving-fast-without-breaking-things",
+      },
+    },
+    {
+      title: "Founder",
+      company: "Skippy",
+      location: "New York",
+      period: "November 2025 – October 2026",
+      start: "2025-11",
+      end: "2026-10",
+      extra: "Acquired by Vitalize",
+      image: "images/skippy_logo.jpeg",
+      details: [
+        "Built Skippy, an AI site reliability agent that triages production alerts the way a senior on-call engineer would: investigating each one, handling the routine ones, and paging a human only when it matters",
+        "Alongside Skippy, ran infrastructure consulting for engineering teams at fintech, healthcare and manufacturing companies, from seed to Series B",
+        "Skippy was acquired by Vitalize in October 2026",
+      ],
+    },
+    {
+      title: "Senior Software Engineer",
+      company: "Reach",
+      location: "New York",
+      period: "February 2025 – November 2025",
+      start: "2025-02",
+      end: "2025-11",
+      image: "images/reach_logo.jpeg",
+      details: [
+        "Built out the core email and SMS feature",
+        "Added support for custom automations triggered by dates, profile data changes and more",
+        "Added a white-labeled interactive email editor",
+        "Scaled sending to thousands of emails and SMS messages daily",
+      ],
+    },
+    {
       title: "Co-Founder / CTO",
       company: "Lytix",
       location: "New York",
-      period: "January 2024 – Present",
+      period: "January 2024 – February 2025",
+      start: "2024-01",
+      end: "2025-02",
       extra: "Y Combinator W24",
       image: "images/lytix_logo.jpeg",
       details: [
@@ -40,6 +101,8 @@ window.SITE_CONTENT = {
       company: "Titan",
       location: "New York",
       period: "July 2022 – January 2024",
+      start: "2022-07",
+      end: "2024-01",
       image: "images/titan_invest_logo.jpeg",
       details: [
         "Launched a new investment strategy used by over 3,000 clients that moved over $2 million in funds",
@@ -53,6 +116,8 @@ window.SITE_CONTENT = {
       company: "BastionZero",
       location: "New York",
       period: "January 2021 – June 2022",
+      start: "2021-01",
+      end: "2022-06",
       image: "images/bastionzero_logo.jpeg",
       details: [
         "Fully rearchitected infrastructure to enable the product to dynamically scale",
@@ -174,6 +239,14 @@ window.SITE_CONTENT = {
     },
   ],
 
+  /* Live contribution skyline + language breakdown, regenerated daily
+     by a GitHub Action in github.com/sidpremkumar/sidpremkumar. */
+  skyline: {
+    src: "https://raw.githubusercontent.com/sidpremkumar/sidpremkumar/main/skyline.svg",
+    href: "https://github.com/sidpremkumar",
+    alt: "Isometric skyline of Sid Premkumar's GitHub contributions over the last 12 months, with total commits and a breakdown of the languages he writes",
+  },
+
   skills: [
     {
       category: "Infrastructure",
@@ -182,6 +255,7 @@ window.SITE_CONTENT = {
         "Terraform — infrastructure as code",
         "AWS — VPC, CloudFormation, EC2, EKS, ECS, and many more",
         "GCP — GKE, IAM, Compute Engine, and many more",
+        "Bare metal Linux — server provisioning & OS setup",
       ],
     },
     {
@@ -198,6 +272,7 @@ window.SITE_CONTENT = {
     {
       category: "Frameworks & Technologies",
       items: [
+        "Grafana LGTM — Loki, Grafana, Tempo & Mimir observability",
         "Kafka — event streaming & message queues",
         "Effect — typed functional programming for TypeScript",
         "Prisma — next-generation ORM",
@@ -209,11 +284,89 @@ window.SITE_CONTENT = {
     },
   ],
 
+  /* Apps window — App Store style listings. Add new apps here. */
+  apps: [
+    {
+      name: "Batalla Naval",
+      subtitle: "Spanish verb battleship",
+      platform: "iPhone",
+      category: "Education",
+      appCategory: "EducationalApplication",
+      price: "Free",
+      released: "2026-10-31",
+      icon: "batalla-naval/img/icon.png",
+      appStoreUrl: "https://apps.apple.com/us/app/batallanaval/id6823384106",
+      siteUrl: "/batalla-naval/",
+      description:
+        "Battleship where every shot is a Spanish verb. Conjugate to fire, listen to defend. Five tenses, 26 high-frequency verbs, graded like speech rather than spelling. No account, no ads, nothing leaves your phone.",
+      screenshots: [
+        { src: "batalla-naval/img/01-conjugate-to-fire.jpg", alt: "Batalla Naval board mid-game with a hit" },
+        { src: "batalla-naval/img/03-listen.jpg", alt: "Enemy turn announcing a conjugated Spanish verb" },
+        { src: "batalla-naval/img/04-graded-like-speech.jpg", alt: "Lenient grading that accepts answers that sound right" },
+        { src: "batalla-naval/img/05-know-what-you-miss.jpg", alt: "Stats screen with a tense by pronoun heatmap" },
+      ],
+      tech: ["Swift", "SwiftUI", "Apple Intelligence"],
+    },
+  ],
+
+  /* Videos window — short films from YouTube. id = YouTube video id. */
+  youtube: {
+    channel: "https://www.youtube.com/@sidpremkumar4272/videos",
+    handle: "@sidpremkumar4272",
+  },
+  videos: [
+    { id: "-vaFLAwcvjs", title: "Oktoberfest 2026", date: "2026-10-08", seconds: 194 },
+    { id: "hBMBXp80LSk", title: "Brooklyn Bridge", date: "2024-06-11", seconds: 143 },
+    { id: "5TNmp0MlEkI", title: "California 2024", date: "2024-04-21", seconds: 176 },
+    { id: "pC9EnDnBZ2Y", title: "Miami 2022", date: "2022-07-27", seconds: 107 },
+    { id: "SGdjVyqqzuQ", title: "India In Pictures", date: "2022-07-27", seconds: 71 },
+    { id: "7UHpic12Bq8", title: "Blue Hills Reservation - 2021", date: "2021-11-08", seconds: 118 },
+    { id: "qiRzXPWMlfE", title: "California In Photos - 2021", date: "2021-10-22", seconds: 108 },
+    { id: "tn8P2l8m0GI", title: "Chicago - 2021", date: "2021-09-06", seconds: 168 },
+    { id: "SXhsyjwfTLk", title: "Cherry Plain - 2021", date: "2021-08-16", seconds: 93 },
+    { id: "a3hvBqEvy_o", title: "Richmond - 2021", date: "2021-08-10", seconds: 140 },
+    { id: "c8xQhIZ1OWk", title: "NYC - 2021", date: "2021-08-01", seconds: 97 },
+    { id: "qTpC3cWKjCE", title: "Mexico", date: "2021-07-20", seconds: 197 },
+    { id: "tKDIjTCkd34", title: "CDMX 1", date: "2021-07-07", seconds: 94 },
+    { id: "dOXKNoa9JzU", title: "CDMX 0", date: "2021-07-05", seconds: 52 },
+    { id: "gKIuKIfM6bE", title: "Loop", date: "2021-06-21", seconds: 138 },
+    { id: "7VqM8hjlRa0", title: "Return To Work", date: "2021-06-18", seconds: 57 },
+    { id: "3jCPx_0ugw8", title: "Ark", date: "2021-06-12", seconds: 176 },
+    { id: "QbuipY_R7J8", title: "Work", date: "2021-06-03", seconds: 20 },
+    { id: "fA6LVbaaK1w", title: "Night", date: "2021-05-31", seconds: 67 },
+    { id: "0qiBwbmEMgQ", title: "Plus 2", date: "2021-05-26", seconds: 146 },
+    { id: "lEt8HcVrTAs", title: "untitled_1", date: "2021-05-03", seconds: 151 },
+    { id: "PqpGpas5Cbc", title: "Two", date: "2021-04-26", seconds: 171 },
+    { id: "ONO1khuRXRU", title: "Mixed (DJI FPV)", date: "2021-03-28", seconds: 121 },
+    { id: "DJpxDPF0NMQ", title: "Slow (DJI FPV Drone)", date: "2021-03-06", seconds: 106 },
+    { id: "cmZ00GNOsig", title: "Closer", date: "2021-02-02", seconds: 155 },
+    { id: "0vZUP2LwYwY", title: "Geese", date: "2021-01-30", seconds: 58 },
+    { id: "8jktJBprj8g", title: "Rips", date: "2021-01-18", seconds: 142 },
+    { id: "sOnVBXsH24I", title: "Bubble", date: "2021-01-10", seconds: 128 },
+    { id: "cmrUeJWgIHU", title: "Draw", date: "2020-12-01", seconds: 56 },
+    { id: "FmsfCFDBbiQ", title: "Bird", date: "2020-10-15", seconds: 190 },
+  ],
+
   /* Writing aggregated across every site. Grouped by source site;
      each site has a name, domain, accent color (used as the
      "favicon" dot in the browser UI) and an optional "all posts"
      link shown at the end of its group. */
   writing: [
+    {
+      site: "Vitalize Blog",
+      domain: "vitalize.care",
+      color: "#30b0c7",
+      allPostsUrl: "https://vitalize.care/blog",
+      posts: [
+        {
+          title: "Moving fast without breaking things: Building AI-native infrastructure for healthcare",
+          date: "October 29, 2026",
+          url: "https://vitalize.care/blog/moving-fast-without-breaking-things",
+          description:
+            "Vitalize acquires Skippy and brings me on to lead Platform: how an AI SRE agent scales reliability for health systems.",
+        },
+      ],
+    },
     {
       site: "Sailor Blog",
       domain: "awsistoohard.com",
@@ -304,27 +457,4 @@ window.SITE_CONTENT = {
       ],
     },
   ],
-};
-
-/* All posts across every site, flattened and sorted newest-first.
-   Each entry carries its site's name/domain/color for attribution. */
-window.getWritingByDate = function () {
-  var flat = [];
-  window.SITE_CONTENT.writing.forEach(function (siteGroup) {
-    siteGroup.posts.forEach(function (post) {
-      flat.push({
-        title: post.title,
-        date: post.date,
-        url: post.url,
-        description: post.description,
-        site: siteGroup.site,
-        domain: siteGroup.domain,
-        color: siteGroup.color,
-      });
-    });
-  });
-  flat.sort(function (a, b) {
-    return new Date(b.date) - new Date(a.date);
-  });
-  return flat;
 };

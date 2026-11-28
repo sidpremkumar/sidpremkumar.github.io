@@ -16,6 +16,8 @@ class Terminal {
       work: "Show my work history",
       projects: "View my projects",
       writing: "Read my blog posts",
+      apps: "See my App Store apps",
+      videos: "Watch my videos",
       clear: "Clear the terminal",
     };
 
@@ -116,6 +118,13 @@ class Terminal {
       case "blog":
         await this.showWriting();
         break;
+      case "apps":
+        await this.showApps();
+        break;
+      case "videos":
+      case "youtube":
+        await this.showVideos();
+        break;
       case "clear":
         this.clearTerminal();
         break;
@@ -191,7 +200,7 @@ class Terminal {
     await this.typeText("----------------------");
     await this.typeText("");
 
-    for (const post of window.getWritingByDate()) {
+    for (const post of window.SiteRender.writingByDate(window.SITE_CONTENT)) {
       await this.typeLines([
         `**${post.title}**`,
         `\ud83d\udcc5 ${post.date} \u00b7 ${post.domain}`,
@@ -209,6 +218,31 @@ class Terminal {
     }
   }
 
+  async showApps() {
+    await this.typeText("**Apps**");
+    await this.typeText("----------------------");
+    for (const app of window.SITE_CONTENT.apps) {
+      await this.typeLines([
+        "",
+        { type: "image", src: app.icon, alt: `${app.name} icon` },
+        `**${app.name}** \u2014 ${app.subtitle}`,
+        `\ud83d\udcf1 ${app.platform} \u00b7 ${app.category} \u00b7 ${app.price}`,
+        app.description,
+        `\ud83d\udd17 ${app.appStoreUrl}`,
+      ]);
+    }
+  }
+
+  async showVideos() {
+    await this.typeText("**Videos**");
+    await this.typeText("----------------------");
+    for (const v of window.SITE_CONTENT.videos) {
+      await this.typeText(`${v.date}  ${v.title}  https://youtu.be/${v.id}`);
+    }
+    await this.typeText("");
+    await this.typeText(`Channel: ${window.SITE_CONTENT.youtube.channel}`);
+  }
+
   // Shared welcome/about lines built from SITE_CONTENT
   static welcomeLines() {
     const about = window.SITE_CONTENT.about;
@@ -224,6 +258,8 @@ class Terminal {
       "**work** - View Work History",
       "**projects** - View Projects",
       "**writing** - Read Blog Posts",
+      "**apps** - See My Apps",
+      "**videos** - Watch My Videos",
       "**skills** - View Technical Skills",
       "**about** - View About Me",
       "**clear** - Clear the terminal",

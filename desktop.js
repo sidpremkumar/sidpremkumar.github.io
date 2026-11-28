@@ -5,9 +5,6 @@
 (function () {
   "use strict";
 
-  /* ----------------------------------------------------------
-     Projects data (rendered into the Finder window)
-  ---------------------------------------------------------- */
   var C = window.SITE_CONTENT;
   var PROJECTS = C.projects;
 
@@ -417,6 +414,8 @@
       "win-skills": { width: 640, height: 380 },
       "win-terminal": { width: 660, height: 430 },
       "win-browser": { width: 720, height: 520 },
+      "win-apps": { width: 680, height: 560 },
+      "win-videos": { width: 820, height: 580 },
       "win-trash": { width: 440, height: 250 },
     };
     var size = sizes[win.id] || { width: 540, height: 380 };
@@ -466,6 +465,9 @@
 
   function closeWindow(win) {
     win.classList.remove("open", "active");
+    // Stop any inline video when its window closes
+    var player = win.querySelector(".video-player");
+    if (player) player.remove();
     if (activeWindow === win) activeWindow = null;
     // Hand focus to the topmost remaining window
     var top = null;
@@ -610,159 +612,24 @@
   /* ----------------------------------------------------------
      Render window content from SITE_CONTENT (content.js)
   ---------------------------------------------------------- */
-  function esc(s) {
-    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  var R = window.SiteRender;
+
+  function render(id, html) {
+    var el = document.getElementById(id);
+    if (el) el.innerHTML = html;
   }
 
-  function renderAbout() {
-    var a = C.about;
-    document.getElementById("about-pane").innerHTML =
-      '<div class="about-layout">' +
-      '<img src="' + a.photo + '" alt="' + esc(a.name) + '" class="retro-img">' +
-      "<div>" +
-      "<h2>" + esc(a.name) + "</h2>" +
-      '<div class="about-meta">' +
-      '<div><span class="label">System Software:</span> ' + esc(a.systemSoftware) + "</div>" +
-      '<div><span class="label">Location:</span> ' + esc(a.location) + "</div>" +
-      '<div><span class="label">Occupation:</span> ' + esc(a.occupation) + "</div>" +
-      '<div><span class="label">Built-in Memory:</span> ' + esc(a.builtInMemory) + "</div>" +
-      "</div>" +
-      "<p>" + esc(a.bio) + "</p>" +
-      '<div class="about-links">' +
-      a.links
-        .map(function (l) {
-          return (
-            '<a class="mac-btn' + (l.primary ? " default" : "") + '" href="' +
-            l.url + '"' +
-            (l.url.indexOf("mailto:") === 0 ? "" : ' target="_blank" rel="noopener"') +
-            ">" + esc(l.label) + "</a>"
-          );
-        })
-        .join("") +
-      "</div></div></div>";
-  }
-
-  function renderResume() {
-    document.getElementById("resume-pane").innerHTML =
-      "<h2>Work History</h2>" +
-      C.work
-        .map(function (job, i) {
-          return (
-            (i > 0 ? '<div class="dotted-rule"></div>' : "") +
-            '<div class="resume-job">' +
-            '<img src="' + job.image + '" alt="' + esc(job.company) + '" class="retro-img">' +
-            "<div>" +
-            '<h3 style="margin-top:0">' + esc(job.title) + " — " + esc(job.company) + "</h3>" +
-            '<div class="resume-job-meta">' +
-            esc(job.location) + " · " + esc(job.period) +
-            (job.extra ? " · " + esc(job.extra) : "") +
-            "</div></div></div>" +
-            "<ul>" +
-            job.details.map(function (d) { return "<li>" + esc(d) + "</li>"; }).join("") +
-            "</ul>"
-          );
-        })
-        .join("");
-  }
-
-  function renderSkills() {
-    document.getElementById("skills-pane").innerHTML =
-      '<div class="skills-columns">' +
-      C.skills
-        .map(function (group) {
-          return (
-            "<div><h3 style=\"margin-top:0\">" + esc(group.category) + "</h3><ul>" +
-            group.items.map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("") +
-            "</ul></div>"
-          );
-        })
-        .join("") +
-      "</div>";
-  }
-
-  function renderBrowser() {
-    document.getElementById("browser-pane").innerHTML =
-      '<div class="browser-page">' +
-      "<h1>Writing</h1>" +
-      '<p class="browser-subtitle">Posts aggregated from everywhere I write, newest first.</p>' +
-      window
-        .getWritingByDate()
-        .map(function (post) {
-          return (
-            '<a class="post-card" href="' + post.url + '" target="_blank" rel="noopener">' +
-            '<div class="post-card-title">' + esc(post.title) + "</div>" +
-            '<div class="post-card-desc">' + esc(post.description || "") + "</div>" +
-            '<div class="post-card-meta">' +
-            '<span class="post-site-dot" style="background:' + post.color + '"></span>' +
-            esc(post.date) + " · " + esc(post.domain) +
-            "</div>" +
-            "</a>"
-          );
-        })
-        .join("") +
-      '<div class="post-all-footer">' +
-      C.writing
-        .filter(function (g) { return g.allPostsUrl; })
-        .map(function (g) {
-          return (
-            '<a class="post-all-link" href="' + g.allPostsUrl +
-            '" target="_blank" rel="noopener">All posts on ' + esc(g.site) + " →</a>"
-          );
-        })
-        .join("") +
-      "</div></div>";
-  }
-
-  renderAbout();
-  renderResume();
-  renderSkills();
-  renderBrowser();
-
-  /* ----------------------------------------------------------
-     Projects window — rich cards from SITE_CONTENT
-  ---------------------------------------------------------- */
-  var LANG_COLORS = {
-    Python: "#3572A5",
-    Go: "#00ADD8",
-    Swift: "#F05138",
-    TypeScript: "#3178C6",
-    JavaScript: "#F1E05A",
-    "C#": "#178600",
-  };
-
-  function renderProjects() {
-    document.getElementById("projects-header").textContent =
-      PROJECTS.length + " projects";
-    document.getElementById("projects-grid").innerHTML = PROJECTS.map(
-      function (p) {
-        // Prefer the README demo image, then GitHub's OG card, then a tile.
-        var ogImg = p.repo
-          ? "https://opengraph.githubassets.com/1/" + p.repo
-          : null;
-        var img = p.image || ogImg;
-        return (
-          '<a class="project-card" href="' + p.url + '" target="_blank" rel="noopener">' +
-          (img
-            ? '<div class="project-card-img"><img src="' + img + '" alt="' + esc(p.name) + '"' +
-              (p.image && ogImg && p.image !== ogImg ? ' data-og="' + ogImg + '"' : "") +
-              ' loading="lazy"></div>'
-            : '<div class="project-card-img project-card-img-fallback"><span>' + esc(p.name) + "</span></div>") +
-          '<div class="project-card-body">' +
-          '<div class="project-card-title">' + esc(p.name) + "</div>" +
-          '<div class="project-card-desc">' + esc(p.description || "") + "</div>" +
-          '<div class="project-card-meta">' +
-          (p.lang
-            ? '<span class="lang-dot" style="background:' +
-              (LANG_COLORS[p.lang] || "#8e8e93") + '"></span>' + esc(p.lang)
-            : "") +
-          (p.stars ? '<span class="project-stars">\u2605 ' + esc(p.stars) + "</span>" : "") +
-          "</div></div></a>"
-        );
-      }
-    ).join("");
-  }
-
-  renderProjects();
+  render("about-pane", R.about(C));
+  render("resume-pane", R.resume(C));
+  render("skills-pane", R.skills(C));
+  render("browser-pane", R.writing(C));
+  render("apps-pane", R.apps(C));
+  render("videos-pane", R.videos(C));
+  render("projects-grid", R.projects(C));
+  document.getElementById("projects-header").textContent =
+    PROJECTS.length + " projects";
+  document.getElementById("videos-header").textContent =
+    C.videos.length + " videos";
 
   // Image fallback chain: README demo image -> GitHub OG card -> gradient tile.
   Array.prototype.forEach.call(
@@ -778,7 +645,7 @@
         if (!wrap) return;
         wrap.classList.add("project-card-img-fallback");
         var span = document.createElement("span");
-        span.textContent = img.alt;
+        span.textContent = img.alt.replace(/ screenshot$/, "");
         wrap.innerHTML = "";
         wrap.appendChild(span);
       });
@@ -788,6 +655,35 @@
       }
     }
   );
+
+  /* ----------------------------------------------------------
+     Videos — clicking a card plays it inline in the window
+     (cmd/ctrl-click still opens YouTube in a new tab)
+  ---------------------------------------------------------- */
+  var videosPane = document.getElementById("videos-pane");
+  videosPane.addEventListener("click", function (e) {
+    var card = e.target.closest("[data-video]");
+    if (!card || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    var existing = videosPane.querySelector(".video-player");
+    if (existing) existing.remove();
+    var player = document.createElement("div");
+    player.className = "video-player";
+    player.innerHTML =
+      '<div class="video-player-bar"><span></span>' +
+      '<button class="mac-btn" type="button">Close</button></div>' +
+      '<div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/' +
+      encodeURIComponent(card.dataset.video) +
+      '?autoplay=1&rel=0" title="" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>';
+    var title = card.querySelector(".video-title").textContent;
+    player.querySelector("span").textContent = title;
+    player.querySelector("iframe").title = title;
+    player.querySelector("button").addEventListener("click", function () {
+      player.remove();
+    });
+    videosPane.insertBefore(player, videosPane.querySelector(".video-grid"));
+    videosPane.scrollTop = 0;
+  });
 
   /* ----------------------------------------------------------
      Terminal app (class defined in script.js)
