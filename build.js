@@ -28,7 +28,22 @@ vm.runInContext(fs.readFileSync(path.join(ROOT, "content.js"), "utf8"), sandbox)
 const C = sandbox.window.SITE_CONTENT;
 const R = require("./render.js");
 
-const today = new Date().toISOString().slice(0, 10);
+// Last time the site's content changed, as a full ISO 8601 datetime with
+// timezone (Google rejects date-only values for ProfilePage.dateModified).
+// Taken from git so rebuilding unchanged content doesn't churn the output.
+function lastModified() {
+  try {
+    const out = require("child_process")
+      .execSync("git log -1 --format=%cI -- content.js render.js", { cwd: ROOT })
+      .toString()
+      .trim();
+    if (out) return new Date(out).toISOString();
+  } catch (e) {
+    /* not a git checkout — fall through */
+  }
+  return new Date().toISOString();
+}
+const modified = lastModified();
 
 /* ---------------- schema.org structured data ---------------- */
 function isoDuration(sec) {
@@ -54,7 +69,7 @@ const graph = [
     name: "Sid Premkumar · Head of Platform at Vitalize",
     isPartOf: { "@id": SITE + "/#website" },
     mainEntity: { "@id": personId },
-    dateModified: today,
+    dateModified: modified,
   },
   {
     "@type": "Person",
@@ -196,7 +211,7 @@ const sitemap =
   pages
     .map(
       (p) =>
-        `  <url>\n    <loc>${SITE}${p.loc}</loc>\n    <lastmod>${today}</lastmod>\n` +
+        `  <url>\n    <loc>${SITE}${p.loc}</loc>\n    <lastmod>${modified}</lastmod>\n` +
         `    <changefreq>${p.changefreq}</changefreq>\n    <priority>${p.priority}</priority>${imageTags(p.loc)}\n  </url>`
     )
     .join("\n") +
