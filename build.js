@@ -76,17 +76,20 @@ const graph = [
     "@id": personId,
     name: C.about.name,
     alternateName: [C.about.fullName, "sidpremkumar"],
+    givenName: "Sidhartha",
+    familyName: "Premkumar",
     url: SITE + "/",
     image: SITE + "/" + C.about.photo,
     jobTitle: C.about.jobTitle,
     worksFor: { "@type": "Organization", name: current.company, url: current.url },
     address: {
       "@type": "PostalAddress",
-      addressLocality: "New York",
+      addressLocality: "Brooklyn",
       addressRegion: "NY",
       addressCountry: "US",
     },
-    description: C.about.bio,
+    description: C.about.summary,
+    homeLocation: { "@type": "Place", name: "Brooklyn, New York" },
     sameAs: C.about.sameAs.concat(C.apps.map((a) => a.appStoreUrl)),
     knowsAbout: C.skills.flatMap((g) => g.items.map((i) => i.split(" — ")[0])),
     hasOccupation: C.work.map((w) => ({
@@ -172,8 +175,12 @@ const jsonld =
   "\n</script>";
 
 /* ---------------- inject into index.html ---------------- */
+// <link rel="me"> for each profile: another signal that they are all one person.
+const relme = C.about.sameAs.map((u) => `\n  <link rel="me" href="${u}">`).join("") + "\n  ";
+
 const blocks = {
   jsonld,
+  relme,
   about: R.about(C),
   resume: R.resume(C),
   skills: R.skills(C),
