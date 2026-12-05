@@ -20,6 +20,15 @@
     return window.innerWidth < 700;
   };
 
+  /* Two layouts share one DOM: "mac" (windows on a desktop) and "ios"
+     (home screen, full-screen apps). The mode class on <html> is set by an
+     inline script in index.html before first paint. */
+  var root = document.documentElement;
+  var MODE_KEY = "sid-os-mode";
+  function isIOS() {
+    return root.classList.contains("mode-ios");
+  }
+
   /* ----------------------------------------------------------
      Session state — open windows + icon positions persist in
      localStorage so returning visitors find things as they
@@ -29,6 +38,7 @@
   var STATE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours
 
   function saveState() {
+    if (isIOS()) return;
     try {
       var openWins = windows
         .filter(function (w) { return w.classList.contains("open"); })
@@ -175,11 +185,14 @@
     "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
   ];
 
+  var iosTimeEl = document.getElementById("ios-time");
+
   function updateClock() {
     var now = new Date();
     var h = now.getHours() % 12 || 12;
     var m = String(now.getMinutes()).padStart(2, "0");
     var ampm = now.getHours() >= 12 ? "PM" : "AM";
+    if (iosTimeEl) iosTimeEl.textContent = h + ":" + m;
     clockEl.textContent = isSmallScreen()
       ? h + ":" + m + " " + ampm
       : DAYS[now.getDay()] + " " + MONTHS[now.getMonth()] + " " +
@@ -231,6 +244,8 @@
   function runAction(action) {
     if (action.indexOf("open:") === 0) {
       openWindow("win-" + action.slice(5));
+    } else if (action.indexOf("mode:") === 0) {
+      setMode(action.slice(5));
     } else if (action.indexOf("link:") === 0) {
       window.open(action.slice(5), "_blank", "noopener");
     } else if (action === "close-window") {
@@ -284,6 +299,7 @@
   );
 
   function layoutIcons() {
+    if (isIOS()) return; // the home screen is a CSS grid
     var iconW = isSmallScreen() ? 92 : 104;
     var iconH = isSmallScreen() ? 92 : 104;
     var deskH = desktop.clientHeight - 80; // keep clear of the dock
@@ -347,6 +363,7 @@
       var origTop = icon.offsetTop;
 
       function onMove(ev) {
+        if (isIOS()) return; // home-screen icons stay put
         var dx = ev.clientX - startX;
         var dy = ev.clientY - startY;
         if (Math.abs(dx) + Math.abs(dy) > 4) dragMoved = true;
@@ -362,6 +379,10 @@
         document.removeEventListener("pointermove", onMove);
         document.removeEventListener("pointerup", onUp);
         if (dragMoved) saveState();
+        if (isIOS()) {
+          clearIconSelection(); // the click handler below opens the app
+          return;
+        }
         // On touch devices a plain tap opens the app.
         if (isTouch && !dragMoved) {
           openWindow("win-" + icon.dataset.open, icon);
@@ -374,6 +395,11 @@
 
     icon.addEventListener("dblclick", function () {
       openWindow("win-" + icon.dataset.open, icon);
+    });
+
+    // iPhone view: a single tap opens the app.
+    icon.addEventListener("click", function () {
+      if (isIOS()) openWindow("win-" + icon.dataset.open, icon);
     });
   });
 
@@ -435,6 +461,12 @@
     var win = document.getElementById(id);
     if (!win) return;
 
+    if (isIOS()) {
+      windows.forEach(function (w) {
+        if (w !== win) hideWindow(w);
+      });
+    }
+
     if (!win.classList.contains("open")) {
       var b = defaultBounds(win);
       win.style.left = b.left + "px";
@@ -452,7 +484,7 @@
       setTimeout(function () {
         win.classList.remove("opening");
         win.style.transformOrigin = "";
-      }, 240);
+      }, 320);
       openCount += 1;
     }
 
@@ -463,12 +495,43 @@
     if (id === "win-terminal") startTerminal();
   }
 
-  function closeWindow(win) {
+  function hideWindow(win) {
     win.classList.remove("open", "active");
     // Stop any inline video when its window closes
     var player = win.querySelector(".video-player");
     if (player) player.remove();
     if (activeWindow === win) activeWindow = null;
+  }
+
+  function closeAllWindows() {
+    windows.forEach(hideWindow);
+    updateDock();
+  }
+
+  function setMode(mode) {
+    if (mode !== "ios" && mode !== "mac") return;
+    if ((mode === "ios") === isIOS()) return;
+    closeAllMenus();
+    closeAllWindows();
+    clearIconSelection();
+    root.classList.toggle("mode-ios", mode === "ios");
+    root.classList.toggle("mode-mac", mode === "mac");
+    try {
+      localStorage.setItem(MODE_KEY, mode);
+    } catch (e) {
+      /* storage unavailable — the choice just won't persist */
+    }
+    updateClock();
+    if (mode === "mac") {
+      layoutIcons();
+      setTimeout(function () {
+        openWindow("win-about");
+      }, 150);
+    }
+  }
+
+  function closeWindow(win) {
+    hideWindow(win);
     // Hand focus to the topmost remaining window
     var top = null;
     windows.forEach(function (w) {
@@ -524,10 +587,24 @@
       zoomWindow(win);
     });
 
-    // Drag by title bar
     var titleBar = win.querySelector(".title-bar");
+
+    // iPhone view: "‹ Home" in the navigation bar (hidden in Mac view)
+    var back = document.createElement("button");
+    back.type = "button";
+    back.className = "ios-back";
+    back.setAttribute("aria-label", "Back to Home Screen");
+    back.innerHTML =
+      '<svg viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Home</span>';
+    back.addEventListener("click", function (e) {
+      e.stopPropagation();
+      closeWindow(win);
+    });
+    titleBar.appendChild(back);
+
+    // Drag by title bar
     titleBar.addEventListener("pointerdown", function (e) {
-      if (e.target.closest("button")) return;
+      if (isIOS() || e.target.closest("button")) return;
       e.preventDefault();
       var startX = e.clientX;
       var startY = e.clientY;
@@ -607,7 +684,46 @@
         !!(win && win.classList.contains("open"))
       );
     });
+    // iPhone view: remember whether an app is up (and whether it is dark) so
+    // the status bar, dock and home indicator can adapt.
+    var openWin = windows.filter(function (w) {
+      return w.classList.contains("open");
+    })[0];
+    root.classList.toggle("ios-app-open", !!openWin);
+    root.classList.toggle("ios-app-dark", !!openWin && openWin.id === "win-terminal");
   }
+
+  /* ----------------------------------------------------------
+     iPhone view controls: home indicator, widget, mode switches
+  ---------------------------------------------------------- */
+  var homeIndicator = document.getElementById("ios-home-indicator");
+  if (homeIndicator) {
+    // A tap or an upward swipe on the home bar returns to the Home Screen.
+    homeIndicator.addEventListener("pointerup", closeAllWindows);
+  }
+
+  var iosWidget = document.getElementById("ios-widget");
+  if (iosWidget) {
+    iosWidget.addEventListener("click", function () {
+      openWindow("win-about", iosWidget);
+    });
+    iosWidget.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openWindow("win-about", iosWidget);
+      }
+    });
+  }
+
+  Array.prototype.forEach.call(
+    document.querySelectorAll("[data-mode-switch]"),
+    function (btn) {
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        setMode(btn.getAttribute("data-mode-switch"));
+      });
+    }
+  );
 
   /* ----------------------------------------------------------
      Render window content from SITE_CONTENT (content.js)
@@ -735,7 +851,9 @@
     saveState();
   }
 
-  if (savedState && savedState.windows) {
+  if (isIOS()) {
+    // iPhone view always starts on the Home Screen.
+  } else if (savedState && savedState.windows) {
     setTimeout(function () {
       restoreState(savedState);
     }, bootScreen ? 1200 : 100);
