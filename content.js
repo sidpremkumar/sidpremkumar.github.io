@@ -293,6 +293,27 @@ window.SITE_CONTENT = {
   /* Apps window — App Store style listings. Add new apps here. */
   apps: [
     {
+      name: "Old Fashion Tracker",
+      subtitle: "Find, rate and remember the best Old Fashioned",
+      platform: "iPhone",
+      category: "Food & Drink",
+      appCategory: "LifestyleApplication",
+      price: "Free",
+      released: "2026-12-04",
+      icon: "images/old-fashion-tracker/icon.png",
+      appStoreUrl: "https://apps.apple.com/us/app/old-fashion-tracker/id6839415409",
+      description:
+        "A beautiful way to find, rate and remember the best Old Fashioned wherever you are. See every rated bar on a live map, log a pour in seconds with stars, bourbon or rye, price and a photo, and pin every drink on a 3D passport globe. Earn badges, follow friends and share a postcard of any review. Sign in with Apple, no ads, no tracking. For adults of legal drinking age.",
+      screenshots: [
+        { src: "images/old-fashion-tracker/01-passport.jpg", alt: "Passport globe with every Old Fashioned pinned and connected" },
+        { src: "images/old-fashion-tracker/02-explore.jpg", alt: "Map of rated bars with scores" },
+        { src: "images/old-fashion-tracker/03-rate.jpg", alt: "Rating screen with a glass that reacts to your stars" },
+        { src: "images/old-fashion-tracker/04-place.jpg", alt: "A bar's page with its score, price and reviews" },
+        { src: "images/old-fashion-tracker/05-feed.jpg", alt: "Friends feed of Old Fashioneds" },
+        { src: "images/old-fashion-tracker/06-badges.jpg", alt: "Badges like First Pour and Jet Setter" },
+      ],
+    },
+    {
       name: "Batalla Naval",
       subtitle: "Spanish verb battleship",
       platform: "iPhone",
