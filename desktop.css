@@ -2055,3 +2055,20 @@ html.mode-ios {
 .mode-ios #terminal-pane {
   padding-bottom: 30px;
 }
+
+/* Widget text uses real heading/paragraph tags for SEO; reset their margins */
+#ios-widget h1,
+#ios-widget p {
+  margin: 0;
+  padding: 0;
+  color: inherit;
+  border: 0;
+}
+
+#ios-widget h1 {
+  font-size: 20px;
+}
+
+#ios-widget .ios-widget-role {
+  margin-top: 2px;
+}
