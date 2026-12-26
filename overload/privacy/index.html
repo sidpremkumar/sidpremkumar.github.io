@@ -38,14 +38,15 @@
     <p>Health data is never used for advertising, never sold, and never sent to the developer.</p>
 
     <h2>The coach and food photos</h2>
-    <p>These features are off until you add your own AWS access key. When you use them, the app sends what is needed for an answer directly from your phone to Amazon Bedrock in <strong>your</strong> AWS account, where Anthropic's Claude models answer it. That can include:</p>
+    <p>These features are off until you add your own AWS access key, and the app asks your permission before it sends anything. When you use them, the app sends what is needed for an answer directly from your phone to Amazon Bedrock in <strong>your</strong> AWS account, where Anthropic's Claude models answer it. That can include:</p>
     <ul>
       <li>your messages, and photos you choose to send of food, labels or equipment;</li>
       <li>your exercises, routines and workout history, including workouts from Apple Health;</li>
       <li>your age, sex, height, weight, body fat, resting heart rate and VO2 max, and your sleep, recovery and activity scores, if you allowed the app to read them;</li>
-      <li>injuries, goals and other facts you told the coach.</li>
+      <li>food you logged;</li>
+      <li>injuries, goals, equipment and other facts you told the coach.</li>
     </ul>
-    <p>None of this passes through the developer's servers. The key is stored in your iPhone's Keychain. Amazon's handling is covered by <a href="https://aws.amazon.com/privacy/">its privacy notice</a> and your agreement with AWS. Remove the key in the app to stop it.</p>
+    <p>None of this passes through the developer's servers. The key is stored in your iPhone's Keychain. Amazon's handling is covered by <a href="https://aws.amazon.com/privacy/">its privacy notice</a> and your agreement with AWS. To stop it, turn off sending data to the AI in Coach settings, or remove the key there.</p>
 
     <h2>Your own health server</h2>
     <p>The app can send your Apple Health data and workouts to a server you run yourself. This is off unless you enter a server's address and token. The data goes only to that address, and you can disconnect at any time.</p>
