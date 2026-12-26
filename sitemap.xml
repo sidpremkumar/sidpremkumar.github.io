@@ -27,4 +27,16 @@
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
+  <url>
+    <loc>https://sidpremkumar.com/overload/support/</loc>
+    <lastmod>2026-12-05T18:02:24.000Z</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://sidpremkumar.com/overload/privacy/</loc>
+    <lastmod>2026-12-05T18:02:24.000Z</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
 </urlset>

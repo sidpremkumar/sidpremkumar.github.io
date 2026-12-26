@@ -205,6 +205,8 @@ const pages = [
   { loc: "/batalla-naval/", priority: "0.8", changefreq: "monthly" },
   { loc: "/batalla-naval/support/", priority: "0.4", changefreq: "yearly" },
   { loc: "/batalla-naval/privacy/", priority: "0.3", changefreq: "yearly" },
+  { loc: "/overload/support/", priority: "0.4", changefreq: "yearly" },
+  { loc: "/overload/privacy/", priority: "0.3", changefreq: "yearly" },
 ];
 const imageTags = (loc) =>
   loc === "/"
