@@ -24,21 +24,21 @@
   <section class="hero">
     <span class="eyebrow">Privacy policy</span>
     <h1>Your data stays <em>yours.</em></h1>
-    <p class="lead">No ads, no tracking, and your health data is never sent to the developer.</p>
+    <p class="lead">No ads, no tracking, and nothing is sent to the AI until you say so.</p>
   </section>
 
   <div class="prose">
-    <p class="updated">Last updated December 26, 2026</p>
+    <p class="updated">Last updated December 27, 2026</p>
 
     <h2>On your iPhone</h2>
     <p>Your workouts, routines, food log, coach conversations and settings are stored in the app on your phone. They may be part of your iPhone's own backups. Deleting the app deletes them from the phone.</p>
 
     <h2>Apple Health</h2>
     <p>With your permission, the app reads data such as sleep, heart rate, activity, workouts and body measurements, to show your health score and history. It writes the food you log, and your workouts if you turn that on. You choose each type and can change it at any time in the iPhone's Settings under Health.</p>
-    <p>Health data is never used for advertising, never sold, and never sent to the developer.</p>
+    <p>Health data is never used for advertising and never sold. The only way any of it leaves your phone is if you use the AI features or connect your own health server, both described below.</p>
 
     <h2>The coach and food photos</h2>
-    <p>These features are off until you add your own AWS access key, and the app asks your permission before it sends anything. When you use them, the app sends what is needed for an answer directly from your phone to Amazon Bedrock in <strong>your</strong> AWS account, where Anthropic's Claude models answer it. That can include:</p>
+    <p>These features are off until you subscribe to the AI plan or add your own AWS access key, and the app asks your permission before it sends anything. When you use them, the app sends what is needed for an answer to Anthropic's Claude models, which run on Amazon Bedrock. That can include:</p>
     <ul>
       <li>your messages, and photos you choose to send of food, labels or equipment;</li>
       <li>your exercises, routines and workout history, including workouts from Apple Health;</li>
@@ -46,7 +46,9 @@
       <li>food you logged;</li>
       <li>injuries, goals, equipment and other facts you told the coach.</li>
     </ul>
-    <p>None of this passes through the developer's servers. The key is stored in your iPhone's Keychain. Amazon's handling is covered by <a href="https://aws.amazon.com/privacy/">its privacy notice</a> and your agreement with AWS. To stop it, turn off sending data to the AI in Coach settings, or remove the key there.</p>
+    <p><strong>With the AI plan</strong>, it goes through the developer's server, which passes it to Claude and passes the answer back. The server does not store or log what you send or what comes back. With each request the app also sends the App Store's proof of your subscription. For each subscription the server keeps its App Store transaction number and how much of the month's allowance is used, for about 100 days. It doesn't receive your name, email or Apple Account. Apple handles the payment.</p>
+    <p><strong>With your own AWS key</strong>, it goes directly from your phone to <strong>your</strong> AWS account, and nothing passes through the developer's server. The key is stored in your iPhone's Keychain.</p>
+    <p>Amazon's handling is covered by <a href="https://aws.amazon.com/privacy/">its privacy notice</a>. To stop it, turn off sending data to the AI in Coach settings.</p>
 
     <h2>Your own health server</h2>
     <p>The app can send your Apple Health data and workouts to a server you run yourself. This is off unless you enter a server's address and token. The data goes only to that address, and you can disconnect at any time.</p>
