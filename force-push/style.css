@@ -1,4 +1,4 @@
-/* Full Plate — support and privacy pages */
+/* Force Push — support and privacy pages */
 :root {
   --bg: #141418;
   --bg-deep: #0c0c0f;
@@ -7,7 +7,7 @@
   --line: rgba(255, 255, 255, 0.12);
   --ink: #eef3f7;
   --dim: #a9a9b4;
-  --accent: #ff6b78;
+  --accent: #4cc96d;
   --good: #4ade80;
 }
 * { box-sizing: border-box; }
@@ -16,8 +16,8 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   color: var(--ink);
   background:
-    radial-gradient(1100px 800px at 90% -5%, rgba(245, 66, 84, 0.14), transparent 60%),
-    linear-gradient(170deg, #1d1a20 0%, var(--bg) 45%, var(--bg-deep) 100%);
+    radial-gradient(1100px 800px at 90% -5%, rgba(67, 191, 99, 0.14), transparent 60%),
+    linear-gradient(170deg, #1a201d 0%, var(--bg) 45%, var(--bg-deep) 100%);
   background-attachment: fixed;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;

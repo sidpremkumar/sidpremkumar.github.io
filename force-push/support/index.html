@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Force Push — Support</title>
+  <meta name="description" content="Help with the Force Push workout, food and health app for iPhone.">
+  <meta name="theme-color" content="#141418">
+  <link rel="icon" href="../img/icon.png">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+  <nav class="top">
+    <img src="../img/icon.png" alt="">
+    <a class="name" href="../support/">Force <span>Push</span></a>
+    <div class="links">
+      <a class="on" href="./">Support</a>
+      <a href="../privacy/">Privacy</a>
+      <a href="/">sidpremkumar.com</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <span class="eyebrow">Support</span>
+    <h1>Help with <em>Force Push</em></h1>
+    <p class="lead">Questions, bugs or ideas? Email <a href="mailto:sid.premkumar@gmail.com">sid.premkumar@gmail.com</a>. For a bug, include your iPhone model and iOS version.</p>
+  </section>
+
+  <div class="prose">
+    <h2>Common questions</h2>
+    <details>
+      <summary>Do I need an account?</summary>
+      <p>No. Everything works without one. Signing in with Apple doesn't unlock anything yet, and it doesn't upload your workouts, food or health data.</p>
+    </details>
+    <details>
+      <summary>What works without an AWS key?</summary>
+      <p>Logging workouts, routines, the exercise library, the commit log and PRs, logging food by typing in the numbers, and the health score. The coach, and logging food from a photo or a description, use an AI model that runs in your own AWS account, so those need a key.</p>
+    </details>
+    <details>
+      <summary>The Health tab is empty, or something is missing.</summary>
+      <p>On your iPhone open <strong>Settings → Health → Data Access &amp; Devices → Force Push</strong> and turn on what you want it to read. Sleep and recovery need a watch or another device that records them overnight.</p>
+    </details>
+    <details>
+      <summary>My workouts are in Apple Health twice.</summary>
+      <p>In Force Push open <strong>Train → gear</strong> and turn off <strong>Save workouts to Apple Health</strong>. It is off unless you turned it on. Use it only if nothing else, such as Apple Watch, records your workouts.</p>
+    </details>
+    <details>
+      <summary>How is the health score worked out?</summary>
+      <p>From your sleep, recovery and activity in Apple Health. Tap the score, then <strong>Why this score</strong>, to see every number and the studies the targets come from. It is a guide, not medical advice.</p>
+    </details>
+    <details>
+      <summary>How do I delete my account?</summary>
+      <p><strong>Train → gear → Account → Delete account</strong>. Your workouts and food stay on your phone; deleting the app removes them.</p>
+    </details>
+
+    <h2 id="aws">Setting up the coach with your AWS key</h2>
+    <p>You need an <a href="https://aws.amazon.com/">AWS account</a> with a payment method. AWS bills you directly for what the coach uses; Force Push adds nothing. Setting a budget alert in AWS under <strong>Billing → Budgets</strong> is a good idea.</p>
+    <ol>
+      <li><strong>Turn on the models.</strong> In the AWS console open <strong>Amazon Bedrock</strong>, find the chat playground, and send one message to <strong>Claude Opus 5.5</strong> (the coach) and one to <strong>Claude Sonnet 5.5</strong> (food). If AWS shows a short form about how you will use them, fill it in.</li>
+      <li><strong>Make a user for the app.</strong> Open <strong>IAM → Users → Create user</strong>. Any name works. Don't give it access to the console.</li>
+      <li><strong>Limit what it can do.</strong> Open the user, choose <strong>Add permissions → Create inline policy → JSON</strong>, and paste the policy below. It can call Claude and nothing else.</li>
+      <li><strong>Create the key.</strong> Under <strong>Security credentials</strong> choose <strong>Create access key</strong>. AWS shows the secret only once.</li>
+      <li><strong>Put it in the app.</strong> In Force Push open <strong>Coach → Add access key</strong>, enter the access key ID, the secret and your region, and tap <strong>Test connection</strong>.</li>
+    </ol>
+    <pre>{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Effect": "Allow",
+    "Action": [
+      "bedrock:InvokeModel",
+      "bedrock:InvokeModelWithResponseStream"
+    ],
+    "Resource": [
+      "arn:aws:bedrock:*::foundation-model/anthropic.*",
+      "arn:aws:bedrock:*:*:inference-profile/*anthropic.*"
+    ]
+  }]
+}</pre>
+    <p class="note">Never use the key of your main (root) AWS login, and never send a key by email. To stop the app from using AWS, delete the key in IAM.</p>
+
+    <h2>Contact</h2>
+    <p>Email <a href="mailto:sid.premkumar@gmail.com">sid.premkumar@gmail.com</a>.</p>
+    <p class="updated">Last updated December 26, 2026</p>
+  </div>
+
+  <footer>
+    <span>© 2026 Sidhartha Premkumar</span>
+    <a href="../privacy/">Privacy policy</a>
+  </footer>
+</div>
+</body>
+</html>
