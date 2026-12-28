@@ -6,5 +6,12 @@
     <atom:link href="https://sidpremkumar.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
     <description>Notes on infrastructure, Kubernetes, AI agents and side projects by Sid Premkumar, a software engineer in New York.</description>
     <language>en-us</language>
+    <item>
+      <title>I got Palworld running on an iPhone, no JIT</title>
+      <link>https://sidpremkumar.com/blog/palworld-iphone/</link>
+      <guid>https://sidpremkumar.com/blog/palworld-iphone/</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Palworld is a Windows game for PC processors. I translated it on a Mac ahead of time so an iPhone runs it as ordinary signed code. What worked, what didn't, and the numbers.</description>
+    </item>
   </channel>
 </rss>

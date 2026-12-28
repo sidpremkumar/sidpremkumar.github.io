@@ -4,5 +4,12 @@ window.SITE_CONTENT.writing.unshift({
   "domain": "sidpremkumar.com",
   "color": "#ff9f0a",
   "allPostsUrl": "https://sidpremkumar.com/blog/",
-  "posts": []
+  "posts": [
+    {
+      "title": "I got Palworld running on an iPhone, no JIT",
+      "date": "December 28, 2026",
+      "url": "https://sidpremkumar.com/blog/palworld-iphone/",
+      "description": "Palworld is a Windows game for PC processors. I translated it on a Mac ahead of time so an iPhone runs it as ordinary signed code. What worked, what didn't, and the numbers."
+    }
+  ]
 });
