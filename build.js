@@ -2,12 +2,10 @@
 /* ============================================================
    Static pre-render for SEO.
 
-   The desktop UI renders every window from content.js at
-   runtime. This script runs the same renderers (render.js) in
-   Node and writes their HTML into index.html between
-   <!-- prerender:KEY --> markers, plus schema.org JSON-LD,
-   sitemap.xml and robots.txt — so crawlers get the full
-   resume, projects, apps, videos and writing as plain HTML.
+   Writes index.html (the pixel homepage, from home/page.js),
+   the blog, sitemap.xml and robots.txt. It also renders the
+   windows of the old Mac desktop into os/index.html between
+   <!-- prerender:KEY --> markers.
 
    Run after editing content.js:   node build.js
    (A GitHub Action also runs it on every push.)
@@ -28,7 +26,7 @@ vm.runInContext(fs.readFileSync(path.join(ROOT, "content.js"), "utf8"), sandbox)
 const C = sandbox.window.SITE_CONTENT;
 const R = require("./render.js");
 
-// Build the blog, then load its posts into C.writing the same way index.html does.
+// Build the blog, then load its posts into C.writing the same way os/index.html does.
 const blog = require("./blog.js").build(ROOT, SITE, C);
 vm.runInContext(blog.script, sandbox);
 
@@ -38,7 +36,7 @@ vm.runInContext(blog.script, sandbox);
 function lastModified() {
   try {
     const out = require("child_process")
-      .execSync("git log -1 --format=%cI -- content.js render.js", { cwd: ROOT })
+      .execSync("git log -1 --format=%cI -- content.js render.js home/page.js", { cwd: ROOT })
       .toString()
       .trim();
     if (out) return new Date(out).toISOString();
@@ -83,7 +81,7 @@ const graph = [
     givenName: "Sidhartha",
     familyName: "Premkumar",
     url: SITE + "/",
-    image: SITE + "/" + C.about.photo,
+    image: SITE + C.about.photo,
     jobTitle: C.about.jobTitle,
     worksFor: { "@type": "Organization", name: current.company, url: current.url },
     address: {
@@ -112,8 +110,8 @@ const graph = [
     operatingSystem: "iOS",
     applicationCategory: a.appCategory,
     url: a.appStoreUrl,
-    image: SITE + "/" + a.icon,
-    screenshot: (a.screenshots || []).map((s) => SITE + "/" + s.src),
+    image: SITE + a.icon,
+    screenshot: (a.screenshots || []).map((s) => SITE + s.src),
     datePublished: a.released,
     author: { "@id": personId },
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
@@ -178,13 +176,14 @@ const jsonld =
     .replace(/</g, "\\u003c") +
   "\n</script>";
 
-/* ---------------- inject into index.html ---------------- */
+/* ---------------- homepage and the Mac desktop ---------------- */
 // <link rel="me"> for each profile: another signal that they are all one person.
-const relme = C.about.sameAs.map((u) => `\n  <link rel="me" href="${u}">`).join("") + "\n  ";
+const relme = C.about.sameAs.map((u) => `\n  <link rel="me" href="${u}">`).join("");
+
+const activity = JSON.parse(fs.readFileSync(path.join(ROOT, "home/activity.json"), "utf8"));
+fs.writeFileSync(path.join(ROOT, "index.html"), require("./home/page.js")({ C, R, activity, jsonld, relme, site: SITE }));
 
 const blocks = {
-  jsonld,
-  relme,
   about: R.about(C),
   resume: R.resume(C),
   skills: R.skills(C),
@@ -194,7 +193,7 @@ const blocks = {
   videos: R.videos(C),
 };
 
-const indexPath = path.join(ROOT, "index.html");
+const indexPath = path.join(ROOT, "os/index.html");
 let html = fs.readFileSync(indexPath, "utf8");
 for (const [key, body] of Object.entries(blocks)) {
   const re = new RegExp(`(<!-- prerender:${key} -->)[\\s\\S]*?(<!-- /prerender:${key} -->)`);
@@ -217,7 +216,7 @@ const pages = [
 const imageTags = (loc) =>
   loc === "/"
     ? [C.about.photo, ...C.apps.map((a) => a.icon)]
-        .map((src) => `\n    <image:image><image:loc>${SITE}/${src}</image:loc></image:image>`)
+        .map((src) => `\n    <image:image><image:loc>${SITE}${src}</image:loc></image:image>`)
         .join("")
     : "";
 const sitemap =

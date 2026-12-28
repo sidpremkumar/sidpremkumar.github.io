@@ -5,8 +5,13 @@ name: prerender
 on:
   push:
     branches: [master]
-    paths: ["content.js", "render.js", "build.js", "blog.js", "_blog/**", "index.html", "package-lock.json"]
+    paths: ["content.js", "render.js", "build.js", "blog.js", "_blog/**", "index.html", "home/**", "os/**", "activity.js", "package-lock.json"]
+  schedule:
+    - cron: "47 5 * * *"  # after the city graphic in the profile repo updates at 05:17 UTC
   workflow_dispatch:
+
+# One at a time, so two runs never race to push.
+concurrency: prerender
 
 permissions:
   contents: write
@@ -22,11 +27,14 @@ jobs:
         with:
           node-version: 24
       - run: npm ci
+      - run: node activity.js
+        continue-on-error: true  # keep yesterday's numbers if GitHub is slow
       - run: node build.js
       - name: Commit if changed
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html sitemap.xml robots.txt blog
+          git add index.html os/index.html home/activity.json sitemap.xml robots.txt blog
           git diff --quiet --staged || git commit -m "chore: prerender site content"
+          git pull --rebase origin master
           git push
