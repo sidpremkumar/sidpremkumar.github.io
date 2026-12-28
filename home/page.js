@@ -10,6 +10,7 @@ const file = (f) => fs.readFileSync(path.join(__dirname, f), "utf8");
 const asset = (f) => `/home/${f}?v=${crypto.createHash("sha1").update(file(f)).digest("hex").slice(0, 8)}`;
 const ico = (id) => `<canvas class="ico" aria-hidden="true" data-art="${id}" data-k="2"></canvas>`;
 
+const LOGOS = JSON.parse(file("logos.json")); // from simple-icons (CC0)
 const POST_ICONS = { "palworld": "own/phone", "moving-fast": "pix/heart", "next-calculators": "ui/calc", "terraform-cloud": "ui/command", gzip: "ui/file", "nat-gateway": "ui/home", "custom-eval": "ui/display", observe: "chat/search", animations: "ui/playKey", hallucinations: "ui/moon", "api-providers": "ui/contrast", cheapest: "chat/money", llama: "ui/desktop" };
 const REPO_ICONS = { bcommit: "ui/pr", BetterTabbing: "ui/winDisplay", BetterDraw: "chat/tool", BetterPasting: "pix/clipboard", terraprem: "ui/command", "mta-dashboard": "pix/clock", Optimodel: "ui/lock", pd2slack: "chat/reminder", HNews: "ui/app", Sync2Jira: "ui/task", Fancy: "ui/music", "Woof-Are-You": "pix/heart" };
 const STOPS = [["Delhi", "Where I'm from"], ["Mumbai", "Moved down the coast"], ["Boston", "Then to the US"], ["New York", "Down to the city"], ["San Francisco", "Out west for a bit"], ["New York", "And back home"]];
@@ -42,6 +43,13 @@ module.exports = function page({ C, R, activity, jsonld, relme, site }) {
     `<details class="fold" id="${id}" data-fx="${fx}"><summary>${ico(icon)}<h2>${title}</h2><span class="hint">${esc(hint)}</span><i class="pm" aria-hidden="true"></i></summary><div class="in"><div class="pad">${inner}</div></div></details>`;
   const years = (p) => p.replace(/[a-z]+ (\d{4})/gi, "$1").replace(/^(\d{4}) . \1$/, "$1");
   const langs = activity.languages.filter((l) => l.name !== "Other");
+  const tool = (item) => {
+    const [name, note = ""] = item.split(" — ");
+    const l = LOGOS[name];
+    const light = l && ["#FCC624", "#61DAFB", "#24C8D8"].includes(l.color);
+    const logo = l ? `<svg viewBox="0 0 24 24" fill="${light ? "#2b1a12" : "#fff"}"><path d="${l.path}"/></svg>` : esc(name.slice(0, 2));
+    return `<li class="it"><i class="logo" style="background:${l ? l.color : "#2b1a12"}" aria-hidden="true">${logo}</i><div><b>${esc(name)}</b><span>${esc(note)}</span></div></li>`;
+  };
   const app = (id, a) =>
     `<a class="app" href="${esc(a.appStoreUrl)}"><div class="stage" id="a-${id}"></div><div class="cap"><img src="${a.icon}" alt="" width="52" height="52" loading="lazy"><div><h3>${esc(a.name)}</h3><p>${esc(a.subtitle)}</p></div></div></a>`;
 
@@ -99,7 +107,7 @@ ${more("What I did at each stop", "Hide the details", `<div class="jobs">${C.wor
 <div class="two"><section id="writing">${head("Writing")}${own.slice(0, 5).concat(others.slice(0, Math.max(1, 6 - own.length))).map(post).join("")}<a class="all" href="/blog/">All ${posts.length} posts on the blog →</a></section>
 <section id="projects">${head("Projects")}${repos.slice(0, 6).map(repo).join("")}${more(`${repos.length - 6} more projects`, "Show fewer", repos.slice(6).map(repo).join(""))}</section></div>
 <div class="folds">${fold("films", "curtain", "ui/playKey", "Films", "Travel edits and drone footage. Latest: " + C.videos[0].title, `<div class="films">${C.videos.slice(0, 6).map((v) => `<a class="film" href="https://www.youtube.com/watch?v=${v.id}"><img src="https://i.ytimg.com/vi/${v.id}/mqdefault.jpg" alt="" width="320" height="180" loading="lazy"><b>${esc(v.title)}</b></a>`).join("")}</div><a class="all" href="https://www.youtube.com/@sidpremkumar4272/videos">All ${C.videos.length} on YouTube ↗</a>`)}
-${fold("tools", "blocks", "ui/settings", "Toolbox", "Kubernetes, Terraform, Go, TypeScript, Swift and friends", `<div class="tools">${C.skills.map((s) => `<div><h3>${esc(s.category)}</h3><p>${esc(s.items.map((i) => i.split(" — ")[0]).join(", "))}</p></div>`).join("")}</div>`)}</div>
+${fold("tools", "", "ui/settings", "Toolbox", "Kubernetes, Terraform, Go, TypeScript, Swift and friends", `<div class="tools">${C.skills.map((s) => `<div><h3>${esc(s.category)}</h3><ul>${s.items.map(tool).join("")}</ul></div>`).join("")}</div>`)}</div>
 </main>
 <div class="stage" id="end" role="img" aria-label="Pixel art of Sid asleep under the stars"></div>
 <footer><a href="/blog/">Blog</a> · <a href="https://github.com/sidpremkumar">GitHub</a> · <a href="https://www.linkedin.com/in/sid-premkumar/">LinkedIn</a> · <a href="https://www.youtube.com/@sidpremkumar4272">YouTube</a> · <a href="/os/">The old Mac desktop</a> · Weather by <a href="https://open-meteo.com/">Open-Meteo</a></footer>

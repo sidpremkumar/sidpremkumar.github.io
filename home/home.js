@@ -94,9 +94,7 @@ const FX={
  curtain(g,W,H,p){const half=Math.ceil(W/2),w=Math.round(half*(1-p*p*(3-2*p)));if(!w)return;const pleat=3+Math.round(5*w/half);
   for(const side of [0,1])for(let x=0;x<w;x++){const X=side?W-1-x:x,k=x%pleat/pleat,sway=Math.round(Math.sin(x/9+p*14)*1.5);px(g,X,0,1,H-2+sway,k<.2?"#7d1a16":k<.55?"#b8322a":k<.75?"#d8453a":"#a02720");px(g,X,H-5+sway,1,2,"#ffd257")}
   px(g,w-1,0,1,H,"#2b1a12");px(g,W-w,0,1,H,"#2b1a12");
-  const v=Math.round(9*(1-p));for(let x=0;x<W;x++){const s=Math.round(3*Math.sin(x%16/16*Math.PI));px(g,x,0,1,Math.max(0,v+s-2),x%16<2?"#7d1a16":"#c93a2c");if(v>2)px(g,x,v+s-2,1,1,"#ffd257")}},
- // blocks that pop away in a wave, for the toolbox
- blocks(g,W,H,p){const S=8,C=["#8a4f2a","#a8623a","#96572f","#b06a3e"];for(let y=0;y<H;y+=S)for(let x=0;x<W;x+=S){const n=x/S+y/S*57,u=clamp((p*1.7-(x/W)*.55-rnd(n)*.15)*2.2-y/H*.3);if(u>=1)continue;const s=Math.max(1,Math.round(S*(1-u))),o=(S-s)>>1;px(g,x+o,y+o,s,s,"#2b1a12");if(s>2){px(g,x+o,y+o,s-1,s-1,C[Math.floor(rnd(n+7)*4)]);px(g,x+o,y+o,s-1,1,"#c98a5d")}}}
+  const v=Math.round(9*(1-p));for(let x=0;x<W;x++){const s=Math.round(3*Math.sin(x%16/16*Math.PI));px(g,x,0,1,Math.max(0,v+s-2),x%16<2?"#7d1a16":"#c93a2c");if(v>2)px(g,x,v+s-2,1,1,"#ffd257")}}
 };
 const folds=new Map();
 document.querySelectorAll("details").forEach(d=>{const box=d.querySelector(".in"),pad=d.querySelector(".pad"),sum=d.querySelector("summary"),big=d.classList.contains("fold"),items=[...pad.querySelectorAll(".it")],draw=FX[d.dataset.fx];
@@ -108,7 +106,7 @@ document.querySelectorAll("details").forEach(d=>{const box=d.querySelector(".in"
  const settle=()=>{raf=0;fx&&fx.remove();runner&&runner.remove();fx=runner=null;box.style.height=box.style.overflow="";d.classList.remove("moving","shut");d.open=!!to;done.splice(0).forEach(f=>f())};
  const tick=now=>{const dt=Math.max(0,Math.min(50,now-last));last=now;p=to?Math.min(1,p+dt/(big?1050:480)):Math.max(0,p-dt/(big?620:320));if(p===to)return settle();paint();raf=requestAnimationFrame(tick)};
  const go=open=>new Promise(res=>{to=open?1:0;if(p===to&&!raf)return res();done.push(res);if(reduced){p=to;return settle()}
-  d.open=true;d.classList.toggle("shut",!open);d.classList.add("moving");box.style.overflow="hidden";full=pad.offsetHeight;paint();if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}});
+  d.open=true;d.classList.toggle("shut",!open);d.classList.add("moving");box.style.overflow="hidden";full=pad.offsetHeight;if(!raf)items.sort((a,b)=>a.offsetTop-b.offsetTop||a.offsetLeft-b.offsetLeft);paint();if(!raf){last=performance.now();raf=requestAnimationFrame(tick)}});
  sum.addEventListener("click",e=>{e.preventDefault();go(!to)});
  // find-in-page and the like open <details> on their own
  d.addEventListener("toggle",()=>{if(!raf)p=to=d.open?1:0});
