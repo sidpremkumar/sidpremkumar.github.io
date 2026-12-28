@@ -60,3 +60,4 @@ details[open]:not(.shut)>summary .pm::after{transform:rotate(180deg)}
 @media(max-width:760px){.stage{height:calc(var(--h)*2px + 6px)}.about{grid-template-columns:minmax(0,1fr)}}
 /* Same heights the scripts settle on, so nothing jumps while loading. */
 @media(max-width:760px){.scene{height:262px}#wx{min-height:48px}}
+.slot .ico:not([data-art]){width:24px;height:24px}

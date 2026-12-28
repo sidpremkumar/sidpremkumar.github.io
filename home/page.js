@@ -8,7 +8,12 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 const num = (n) => n.toLocaleString("en-US");
 const file = (f) => fs.readFileSync(path.join(__dirname, f), "utf8");
 const asset = (f) => `/home/${f}?v=${crypto.createHash("sha1").update(file(f)).digest("hex").slice(0, 8)}`;
-const ico = (id) => `<canvas class="ico" aria-hidden="true" data-art="${id}" data-k="2"></canvas>`;
+const SPRITES = JSON.parse(file("sprites.js").match(/window\.SP = (.*);/)[1]);
+const ico = (id) => {
+  const [set, name] = id.split("/");
+  const rows = SPRITES[set].art[name]; // sized here so the page doesn't move when the script draws it
+  return `<canvas class="ico" aria-hidden="true" data-art="${id}" data-k="2" width="${rows[0].length}" height="${rows.length}" style="width:${rows[0].length * 2}px;height:${rows.length * 2}px"></canvas>`;
+};
 
 const LOGOS = JSON.parse(file("logos.json")); // from simple-icons (CC0)
 const POST_ICONS = { "palworld": "own/phone", "moving-fast": "pix/heart", "next-calculators": "ui/calc", "terraform-cloud": "ui/command", gzip: "ui/file", "nat-gateway": "ui/home", "custom-eval": "ui/display", observe: "chat/search", animations: "ui/playKey", hallucinations: "ui/moon", "api-providers": "ui/contrast", cheapest: "chat/money", llama: "ui/desktop" };
