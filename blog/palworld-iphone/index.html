@@ -106,7 +106,7 @@
 <p>The hard part is finding all the code. A program isn&#39;t read front to back. It jumps around, and some jump targets are only computed while it runs. Miss one and the game stops. It took three methods:</p>
 <ul>
 <li><strong>The game&#39;s own function tables.</strong> Windows programs list their functions for error handling. That gave 421,783 starting points.</li>
-<li><strong>Jump tables read out of the files.</strong> One sweep found 10,859 missing places. Found one per 4-minute round, that would have been about a month.</li>
+<li><strong>Jump tables read out of the files.</strong> A jump table is a list of addresses the game picks from while it runs, like &quot;if the item is a sword go here, a bow go there&quot;. The translator can&#39;t see where those jumps land by following the code, because the destination is only looked up at the last moment. Reading the lists straight out of the files found 10,859 places in one sweep. Finding them one crash at a time, at one per 4-minute round, would have taken about a month.</li>
 <li><strong>Recording.</strong> Run the game, note what was missing, rebuild, repeat.</li>
 </ul>
 <p>Here is how much each method found:</p>
