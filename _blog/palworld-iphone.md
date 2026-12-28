@@ -1,131 +1,167 @@
 ---
 title: "I got Palworld running on an iPhone, no JIT"
 date: "2026-12-28"
-description: "Palworld is a Windows game for PC processors. I translated it on a Mac ahead of time so an iPhone runs it as ordinary signed code. What worked, what didn't, and the numbers."
+description: "Palworld is a Windows game for PC processors. I translated it on a Mac ahead of time so an iPhone runs it as ordinary signed code. What JIT is, why I dropped it, what broke, and the numbers."
 ---
 
-Over the holidays I got Palworld, the actual PC game from Steam, running on an iPhone 16 Pro Max. No JIT, no debugger attached, no VPN trick. You open the app, sign in to Steam, and walk around the world.
+Over four days in December I got Palworld, the PC game from Steam, running on an iPhone 16 Pro Max with no JIT, no debugger and no VPN. In one quiet spot of the world it went from 17.6 to 42.7 real frames a second on Low settings, and with frame generation you see about 60.
 
-It is not done. I'll get to what's broken. But it runs, and the way it runs is the fun part.
+The part I didn't expect: once it ran, the translated game code was not the slow piece. The graphics chip was. In a crowd it's the other way round, and that one I haven't solved.
+
+This post goes through what JIT is and why iOS blocks it, what I tried first, what I built instead, and what still doesn't work.
 
 A few things up front:
 
 - This is for personal use, with my own copy of the game. I'm not sharing the app or any game files.
 - The game's copy protection was left intact. Steam checks that I own the game, same as on a PC.
-- It builds on [Madeira](https://github.com/willfaust/Madeira), an open-source project that puts Wine, FEX and DXMT together on iOS. Most of the hard pieces already existed. I changed how one of them gets used.
-- I did this with an AI coding agent. One person, one AI, four days.
+- It builds on [Madeira](https://github.com/willfaust/Madeira), an open-source project that combines [Wine](https://www.winehq.org/), [FEX](https://github.com/FEX-Emu/FEX) and [DXMT](https://github.com/3Shain/dxmt) on iOS. Most of the hard pieces already existed.
+- I did this with an AI coding agent.
 
-## The problem
+## Why a PC game doesn't just run on an iPhone
 
-Four things stand between Palworld and an iPhone:
+Palworld is built for a PC processor, for Windows, and for Windows' graphics system. An iPhone has none of the three. Open-source projects already bridge each of those gaps, and Madeira puts them together in one iOS app.
 
-1. **Wrong processor.** The game is x86-64. The phone is ARM64.
-2. **Wrong operating system.** The game calls Windows. The phone runs iOS.
-3. **Wrong graphics API.** The game speaks Direct3D. The phone speaks Metal.
-4. **iOS won't run new code.** An app can only run code that was signed before it was installed.
+The fourth gap is an iOS rule: an app may only run code that was signed before it was installed.
 
-Madeira already solves the first three. Wine provides Windows, FEX translates the processor code, DXMT turns Direct3D into Metal.
+![Four gaps between a PC game and an iPhone: processor, operating system, graphics, and the rule that only signed code runs](/blog/images/palworld-iphone/four-layers.svg)
 
-For the fourth it uses JIT: translate a piece of the game, write it to memory, run it. iOS only allows that for a program being debugged, so the phone has to connect to its own debugger through a VPN to itself. It works, but it's a ritual.
+## What even is JIT?
 
-I tried that route first. After a day of setup and memory tuning, the world went from about 1 fps to about 20 fps while walking. It hit 55 to 60 for the first few seconds, before iOS cut the processor's power. So the phone was strong enough. Good to know.
+A processor only understands its own instruction set. A PC uses x86-64, an iPhone uses ARM64. To run PC code on ARM, something has to translate it.
 
-## The idea: translate it first
+There are two times you can do that:
 
-JIT is like an interpreter whispering each sentence of a book as you read it. I wanted the whole book translated and printed before I opened it.
+- **JIT ("just in time")** translates while the game runs. It takes the next piece of PC code, writes the ARM version into memory, and runs it.
+- **Ahead of time** translates everything before the game starts and ships the result.
 
-So the translation moved onto a Mac, ahead of time:
+JIT is like an interpreter whispering each sentence of a book as you read it. Ahead of time is having the book translated and printed first.
 
-1. Take Palworld's own Windows files, unchanged.
-2. Run FEX over them on the Mac to turn PC code into ARM code.
-3. Join the pieces together and fix the known slow spots.
-4. Sign the result as normal app libraries.
+JIT is the usual choice because it's easier: you only translate the code the game actually reaches, at the moment it reaches it.
 
-The phone gets ordinary signed code, like any other app. Wine and DXMT run next to it. If the game reaches code nobody translated yet, it stops and records where it was, and that goes into the next build.
+The problem is iOS. Signing means the code is sealed before install, and iOS checks that seal on everything it runs. Code a JIT wrote a millisecond ago has no seal, so iOS refuses it. The one exception is an app with a debugger attached, because developers need that to test their own apps.
 
-The catch is that a program isn't read front to back. It jumps around, and some jump targets only get computed while it runs. Miss one and the game falls through the floor. Finding all the code took a few methods:
+![JIT translates on the phone while you play and is blocked by iOS unless a debugger is attached. Ahead of time translates and signs on a Mac first.](/blog/images/palworld-iphone/jit-vs-aot.svg)
+
+So every JIT app on iOS needs a way to look like it's being debugged.
+
+## What I tried first: Madeira with JIT
+
+Madeira uses JIT. To get the debugger exception, the phone connects to its own debugger through a VPN app that routes back to the phone itself, after a pairing step.
+
+It works. I didn't like it for two reasons.
+
+**The setup.** It took about 30 hours on the calendar (about 3.4 of them active) to get through signing, pairing and a 40 GB copy of the game. And the VPN step has to work every time you want to play. I've had setups like this stop working on a plane.
+
+**The speed.** After a day of setup and memory tuning, walking around the world went from about 1 fps to about 20 fps. That was on a different phone, an iPhone Duo. It hit 55 to 60 fps for the first few seconds, before iOS cut the processor's power.
+
+So the phone was strong enough. What I wanted was an app you open and play.
+
+## What I built instead: translate first, then sign
+
+I moved the translation onto a Mac. FEX, the same translator Madeira uses for JIT, runs over Palworld's own Windows files and turns them into ARM code. That code gets signed as normal app libraries. The phone runs it like any other app.
+
+![The pipeline: the game's files are translated by FEX on a Mac, joined, signed and run on the iPhone. Code nobody translated yet is recorded and goes into the next build.](/blog/images/palworld-iphone/pipeline.svg)
+
+The hard part is finding all the code. A program isn't read front to back. It jumps around, and some jump targets are only computed while it runs. Miss one and the game stops. It took three methods:
 
 - **The game's own function tables.** Windows programs list their functions for error handling. That gave 421,783 starting points.
-- **Jump tables read out of the files.** One sweep found 10,859 missing places. Found one at a time, a 4-minute round each, that would have been about a month.
+- **Jump tables read out of the files.** One sweep found 10,859 missing places. Found one per 4-minute round, that would have been about a month.
 - **Recording.** Run the game, note what was missing, rebuild, repeat.
 
-To check the translation I ran original and translated code side by side on the Mac with random inputs. 99.92% of 78,638 runs matched. That's strong evidence, not proof, and one rounding difference is still open.
+To check the translation, I ran original and translated code side by side on the Mac with random inputs. 99.92% of 78,638 runs matched. That's strong evidence, not proof, and one rounding difference is still open.
 
-## Signed code can't patch itself
+Steam's part stayed as it is. The game starts inside a wrapper made by Steam that checks ownership and unpacks the real code. I translated the wrapper's own code and let it run. Valve's client runs inside the app, I sign in, and Steam confirms I own the game. Nothing was removed, patched or faked.
 
-This caused most of the trouble. A JIT edits its own output all the time. Signed code is read-only, so every one of those tricks needed a build-time answer.
+## What broke: signed code can't fix itself
 
-The best example: PC processors don't care if a number sits at an uneven memory address. The ARM instructions used to imitate PC memory ordering do care, and they raise an exception. A JIT fixes the instruction once and moves on. I couldn't, so every visit paid the full price. Rewriting those spots at build time took the first frame from 42 seconds to 9.
+A JIT edits its own output all the time. Signed code is read-only, so each of those edits needed an answer at build time. Two of them mattered most.
 
-The other big one: with JIT, a jump gets rewritten to go straight to its target the first time it's used. Mine all queued at one lock, on every core. Joining the jumps before signing took the main menu from 28 to 60 fps and the launch from 77 seconds to 29.
+**Uneven memory addresses.** A PC processor doesn't care if a number sits at an uneven address. The ARM instructions used to imitate a PC's memory ordering do, and they raise an exception. A JIT patches the instruction once. Mine couldn't, so every visit took a detour through the operating system: 6.5 million of them in one test run. Rewriting those spots at build time left 10.
 
-## About Steam
+**Jumps.** A JIT rewrites a jump to go straight to its target the first time it's used. Mine all queued at one lock, on every core. Joining the jumps before signing fixed it.
 
-The game starts inside a wrapper made by Steam that checks ownership and unpacks the real code. I translated the wrapper's own code and let it run normally. Valve's client runs inside the app, I sign in, Steam confirms I own the game, and the wrapper does its job. Nothing was removed, patched or faked.
+![Before and after: first frame 42 to 9 seconds, launch to menu 77 to 29 seconds, main menu 28 to 60 fps](/blog/images/palworld-iphone/build-time-fixes.svg)
 
-## Four days
+*First frame: simulator, 26 Dec. Launch and menu: iPhone 16 Pro Max, 27 Dec. One measurement each.*
+
+## So did it work?
+
+Yes. It goes from launch into the world with no JIT, VPN or debugger. The whole thing took about 95 hours on the calendar, about 31 of them active.
 
 ![Hours per phase from 24 to 28 December, active time against calendar time](/blog/images/palworld-iphone/time-by-phase.png)
 
-About 95 hours on the calendar, about 31 of them active.
+*Active time adds up gaps of 10 minutes or less between events in the work session.*
 
-My favorite part: getting from a black screen to the title screen took 20 hours. The menu came a minute later, and I was standing in the world 13 minutes after the title. All the missing code had already been collected by then.
+Getting from a black screen to the title screen took 20 hours. I was standing in the world 13 minutes after that, because the missing code had already been collected by then.
 
-## We blamed the wrong chip
-
-Once I was in the world it ran at 17.6 fps. My first guess was that translated code is slow.
-
-Measuring said no. The graphics chip was 99% busy and needed 69 ms a frame. The main game thread was working about a third of the time.
+The first time I walked around, it ran at 17.6 fps. I assumed translated code was slow. Measuring said otherwise: the graphics chip was 99% busy and needed 69 ms a frame, while the main game thread worked about a third of the time.
 
 So the wins came from the graphics layer. DXMT sees everything the game draws, and I can change it without touching the game. Distant ground was being drawn at close-up detail. The game asked iOS for graphics memory thousands of times a second. The 3D world now renders at 60% size while text and menus stay sharp.
 
 ![Frame rate step by step in the same quiet spot, from 17.6 to 42.7 fps](/blog/images/palworld-iphone/fps-by-step.png)
 
-Same quiet spot, Low settings, cooled-down phone, one run each: 17.6 to 42.7 real fps in a day.
+*Same quiet spot, Low settings, iPhone 16 Pro Max, cooled-down phone, no generated frames. One run per step, 27 Dec.*
 
-One of those steps was a lie, by the way. A build hit 33.3 fps, and its shortcut drew a brown slope over a river. Check the picture, not just the number.
+To be fair to JIT: most of that gain would help a JIT build too. Translating ahead of time removed the debugger and the VPN. It didn't make the game faster by itself.
 
-## Benchmarks lie
+## How I measured
 
-Two runs with identical settings can differ by up to 15%. Heat, scenery and wandering Pals all move the number. When the phone gets hot, iOS cuts the fast cores from about 3.9 GHz to 1.3.
+Two runs with identical settings can differ by up to 15% (32.8 and 38.3 ms a frame in one pair). Heat, scenery and wandering Pals all move the number. When the phone gets hot, iOS cuts the fast cores from about 3.9 GHz to 1.3.
 
-So the only tests I trust now switch one change on and off many times inside a single run:
+So the tests I trust switch one change on and off many times inside a single run:
 
 ![What each graphics change saved in milliseconds per frame, with uncertainty](/blog/images/palworld-iphone/on-off-tests.png)
 
-A lot of clever ideas landed at zero. Telling iOS the app is a game: nothing. Skipping hidden shapes: 0.7 ms at best. Capping at 30 fps to stay cool: steadier, but it heated up just as fast.
+*Each bar is one run with the change switched on and off repeatedly. iPhone 16 Pro Max, Low settings.*
 
-## The 60 is half made up
+A lot of ideas landed at zero. Telling iOS the app is a game: nothing. Skipping hidden shapes: 0.7 ms at best. Capping at 30 fps to stay cool: steadier, but it heated up just as fast.
+
+## The 60 is half generated
 
 The game draws 30 real frames a second. Between each pair, Apple's MetalFX builds one more from the picture, depth and motion of its neighbors. You see about 60. The controls still respond like 30.
 
-Getting there had one good bug. With frame generation on, the game locked to exactly 20 fps, even in menus where the graphics chip was mostly idle. A number that round isn't "too slow". One game frame was holding two of the screen's three picture buffers, which forced a 50 ms wait. Now each frame holds one, and it sits at 29.9 real frames plus as many generated ones.
+![Timeline of frames: a real frame every 1/30 of a second, with a generated frame between each pair](/blog/images/palworld-iphone/frame-generation.svg)
 
-## What doesn't work yet
+*30 real plus 30 generated held for 5 minutes on a hot phone. iPhone 16 Pro Max, Low settings.*
 
-- **60 real fps in the open world.** A frame has to fit in 16.7 ms. Graphics alone takes about 22 to 26 ms in a normal scene.
-- **Crowds.** With the wild Pal count turned up, it's about 30 real fps, and there the processor is the limit, not the graphics chip.
+This had one bug worth mentioning. With frame generation on, the game locked to exactly 20 fps, even in menus where the graphics chip was mostly idle, so it wasn't a speed problem. One game frame was holding two of the screen's three picture buffers, which forced a 50 ms wait. Now each frame holds one.
 
-![Real fps by number of wild Pals: about 42 at normal, 33 at 3x, 29 at 6x, 8 at 20x](/blog/images/palworld-iphone/pals-and-speed.png)
+## So what's the catch?
+
+**It isn't 60 real fps.** A frame would have to fit in 16.7 ms. Graphics alone takes about 22 to 26 ms in a normal scene.
+
+**Crowds sit at about 30 real fps.** I built a test world with 20 times the wild Pals. There the graphics chip is idle most of the time and one game thread is the limit.
+
+![In the crowd world the graphics chip is busy 39% of the time and the main game thread about 90% of one core](/blog/images/palworld-iphone/crowd-limit.svg)
+
+*Two separate recordings in the 20x crowd world, iPhone 16 Pro Max, Low settings, 28 Dec.*
+
+I spent most of a day on that thread. The game has its own hidden speed settings, and several looked good when tested alone. Together they gave about 1 fps.
+
+![Settings tested alone gained about 1 to 3 fps each, but together only 0.6 to 1.1 fps](/blog/images/palworld-iphone/settings-stack.svg)
+
+*On/off tests inside single runs in the crowd world, 28 Dec. "Together" is 7 on/off pairs. Low settings, no generated frames.*
+
+The single results were partly noise. I believe the next real gain there has to come from the translator, not from more settings.
+
+The rest:
 
 - **Stutters.** Short drops when entering a new area. Opening the bag is slow, around 22 to 26 fps.
+- **The JIT comparison isn't like for like.** My JIT numbers are from the iPhone Duo. I haven't measured this build on that phone yet.
+- **You need a Mac.** The game isn't downloaded inside the app, and every game update means translating and installing again.
 - **High settings.** About 21 real fps in the one spot I checked.
-- **Downloading the game inside the app.** Not built.
-- **Online play.** Shows a network error at the start. Single player is fine.
+- **Online play** shows a network error at the start. Single player is fine.
 - **Untested.** Fights, long sessions and sound haven't had a proper test.
 - **Unseen code.** Anything nobody has reached yet can still stop the game once.
-- **Game updates.** Every update means translating and installing again.
 
-## Things I broke along the way
+If you just want to play PC games on an iPhone today, use Madeira. It doesn't need a Mac build per game.
 
-I crashed the Mac. The program comparing original and translated code grew to about 9 GB of records until macOS panicked. Those runs now go through a guard with time and memory limits.
+## To conclude
 
-I overheated the phone. Tests ran back to back for about an hour while iOS rated it "very hot". The warning was in the logs, unread. Tests now wait for the phone to cool and close the game afterwards.
+JIT is the easy way to run PC code on ARM, and iOS only allows it under a debugger. Translating ahead of time and signing the result gets rid of the debugger and the VPN. It costs a lot of build-time work, because everything a JIT fixes on the fly has to be fixed before signing.
 
-And I lost two hours to running a build script directly instead of through its wrapper, which silently left out about 80 libraries.
+It runs: about 42 real fps in a quiet spot on Low, about 30 in a crowd, and about 60 on screen with generated frames. It isn't finished.
 
-## What's next
+I'm preparing a public repo with the method and tools, without any game code.
 
-More real frames, fewer stutters, and the in-app download. There's nothing to download today, and I'm not sharing anything that contains game code.
-
-The session ended up with 137 recorded speed tests and more than 2,700 shell commands. A week ago I'd have said an iPhone can't do this without JIT. Turns out it can, you just have to do the translating before you get there.
+One thing worth taking from this even if you never touch an iPhone: when a benchmark can swing 15% between identical runs, compare inside one run. Switch the change on and off and look at the difference.
