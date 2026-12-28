@@ -7,7 +7,7 @@ canvas{display:block;image-rendering:pixelated}h1,h2,h3,p{margin:0}h1,h2{text-wr
 .wrap{max-width:1200px;margin:0 auto;padding:0 20px}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:14px 0}
 .top>a,.top b{font-size:17px;font-weight:700;color:var(--text);text-decoration:none}.top nav{display:flex;flex-wrap:wrap;gap:2px 18px}.top nav a{color:var(--soft);text-decoration:none}.top nav a:hover{color:var(--text)}
-.stage{position:relative;overflow:hidden;border:3px solid #2b1a12;border-radius:4px;background:#1c2654}
+.stage{height:calc(var(--h)*3px + 6px);position:relative;overflow:hidden;border:3px solid #2b1a12;border-radius:4px;background:#1c2654}
 .ico{flex:none}
 .scene{position:relative;overflow:hidden;border:3px solid #2b1a12;border-radius:4px;background:#5aa9e6;cursor:pointer;height:390px}.scene canvas{position:absolute;left:0;top:0}
 .spot{position:absolute;padding:0;border:0;background:none;cursor:pointer}
@@ -53,3 +53,10 @@ details[open]:not(.shut)>summary .pm::after{transform:rotate(180deg)}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 24px;margin-top:20px}
 .all{display:inline-block;padding:12px 0;font-weight:600}
 @media(max-width:760px){.facts{grid-template-columns:1fr 1fr}.fold>summary .hint{display:none}.fold>summary h2{flex:1}#langs button{min-height:44px}}
+.me{display:flex;gap:18px;align-items:center;margin-top:14px}.me img{flex:none;border:3px solid #2b1a12;border-radius:4px}
+.kind{font-size:14px;color:var(--soft)}.about{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px;padding:4px 0 8px}.about h3{font-size:17px}.about p{font-size:15px;margin-bottom:6px}
+.shots{display:flex;gap:10px;overflow-x:auto;padding:6px 0}.shots img{flex:none;height:auto;border:2px solid #2b1a12;border-radius:10px}
+.films+.more{margin-top:10px}.also{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 20px;font-size:15px;color:var(--soft)}.also .all{font-size:16px}
+@media(max-width:760px){.stage{height:calc(var(--h)*2px + 6px)}.about{grid-template-columns:minmax(0,1fr)}}
+/* Same heights the scripts settle on, so nothing jumps while loading. */
+@media(max-width:760px){.scene{height:262px}#wx{min-height:48px}}
