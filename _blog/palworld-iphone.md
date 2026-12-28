@@ -17,7 +17,7 @@ For legal reasons, a few things up front:
 - The game's copy protection was left intact. Steam checks that I own the game, same as on a PC.
 - It builds on [Madeira](https://github.com/willfaust/Madeira), an open-source project that combines [Wine](https://www.winehq.org/), [FEX](https://github.com/FEX-Emu/FEX) and [DXMT](https://github.com/3Shain/dxmt) on iOS. Most of the hard pieces already existed.
 - I did this with an AI coding agent.
-- The method, tools and guides are in a public repo, [nojit](https://github.com/sidpremkumar/nojit), set up so you can add other games. More on that at the end.
+- The method, tools and guides are in a public repo, [nojit](https://github.com/sidpremkumar/nojit), set up so you can make your own app for another game and send it back. More on that at the end.
 
 <!-- screen recording goes here -->
 
@@ -302,10 +302,16 @@ JIT is the easy way to run a PC game on a phone chip, and an iPhone only allows 
 
 It runs: about 42 real fps in a quiet spot on Low, about 30 in a crowd, and about 60 on screen with generated frames. It isn't finished.
 
-## Add your own game
+## Make your own
 
-The method, tools, patches and guides are in a public repo: [github.com/sidpremkumar/nojit](https://github.com/sidpremkumar/nojit). There are no game files in it, and it's free for non-commercial use.
+I made my thing and I'm happy with it. Now go make yours.
 
-Palworld is the first game. The repo is set up so people can add more: start with [CONTRIBUTING.md](https://github.com/sidpremkumar/nojit/blob/main/CONTRIBUTING.md) and the step-by-step guide in [docs/adding-a-game.md](https://github.com/sidpremkumar/nojit/blob/main/docs/adding-a-game.md). It also includes instructions for AI coding agents on what to measure and what to speed up.
+Everything I used is in a public repo: [github.com/sidpremkumar/nojit](https://github.com/sidpremkumar/nojit). The method, the tools, the patches and the guides. There are no game files in it, and it's free for non-commercial use.
 
-It's rough. You need a Mac, Xcode and your own copy of the game, and getting a new game building takes real work. If you try one, I'd like to hear how it went.
+Three ways in:
+
+- **Make an app for your game.** Each game is one folder with one settings file. Copy the template, point it at a game you own, and build. Palworld is the first one. The steps are in [docs/adding-a-game.md](https://github.com/sidpremkumar/nojit/blob/main/docs/adding-a-game.md).
+- **Write your own skill.** The repo has instructions for AI coding agents: how to add a game, what to measure, what to speed up, how to test on a phone safely. If you learn something new, add it or write a new one.
+- **Send it back.** A new game, a fix, a skill, or just "it starts and then stops at the title screen". All of it helps the next person. Start with [CONTRIBUTING.md](https://github.com/sidpremkumar/nojit/blob/main/CONTRIBUTING.md).
+
+It's rough. You need a Mac, Xcode and your own copy of the game, and getting a new game to build takes real work. If you try one, I'd like to hear how it went.
