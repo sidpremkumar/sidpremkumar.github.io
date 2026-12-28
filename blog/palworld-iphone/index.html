@@ -72,7 +72,7 @@
 <li>I did this with an AI coding agent.</li>
 </ul>
 <!-- screen recording goes here --><h2 id="why-a-pc-game-doesnt-just-run-on-an-iphone">Why a PC game doesn&#39;t just run on an iPhone</h2>
-<p>Palworld is built for a PC processor, for Windows, and for Windows&#39; graphics system. An iPhone has none of the three. Open-source projects already bridge each of those gaps, and Madeira puts them together in one iOS app.</p>
+<p>Palworld is built for a PC processor, for Windows, and for Windows&#39; graphics system. An iPhone has none of the three. Open-source projects already bridge each of those gaps, and <a href="https://github.com/willfaust/Madeira">Madeira</a> puts them together in one iOS app.</p>
 <p>The fourth gap is an iOS rule: an app may only run code that was signed before it was installed.</p>
 <p><img src="/blog/images/palworld-iphone/four-layers.svg" alt="Four gaps between a PC game and an iPhone: processor, operating system, graphics, and the rule that only signed code runs" loading="lazy"></p>
 <h2 id="what-even-is-jit">What even is JIT?</h2>
@@ -88,13 +88,13 @@
 <p><img src="/blog/images/palworld-iphone/jit-vs-aot.svg" alt="JIT translates on the phone while you play and is blocked by iOS unless a debugger is attached. Ahead of time translates and signs on a Mac first." loading="lazy"></p>
 <p>So every JIT app on iOS needs a way to look like it&#39;s being debugged.</p>
 <h2 id="what-i-tried-first-madeira-with-jit">What I tried first: Madeira with JIT</h2>
-<p>Madeira uses JIT. To get the debugger exception, the phone connects to its own debugger through a VPN app that routes back to the phone itself, after a pairing step.</p>
+<p><a href="https://github.com/willfaust/Madeira">Madeira</a> uses JIT. To get the debugger exception, the phone connects to its own debugger through a VPN app that routes back to the phone itself, after a pairing step.</p>
 <p>It works. I didn&#39;t like it for two reasons.</p>
 <p><strong>The setup.</strong> It took about 30 hours on the calendar (about 3.4 of them active) to get through signing, pairing and a 40 GB copy of the game. And the VPN step has to work every time you want to play. I&#39;ve had setups like this stop working on a plane.</p>
 <p><strong>The speed.</strong> After a day of setup and memory tuning, walking around the world went from about 1 fps to about 20 fps. That was on a different phone, an iPhone Duo. It hit 55 to 60 fps for the first few seconds, before iOS cut the processor&#39;s power.</p>
 <p>So the phone was strong enough. What I wanted was an app you open and play.</p>
 <h2 id="what-i-built-instead-translate-first-then-sign">What I built instead: translate first, then sign</h2>
-<p>I moved the translation onto a Mac. FEX, the same translator Madeira uses for JIT, runs over Palworld&#39;s own Windows files and turns them into ARM code. That code gets signed as normal app libraries. The phone runs it like any other app.</p>
+<p>I moved the translation onto a Mac. <a href="https://github.com/FEX-Emu/FEX">FEX</a>, the same translator <a href="https://github.com/willfaust/Madeira">Madeira</a> uses for JIT, runs over Palworld&#39;s own Windows files and turns them into ARM code. That code gets signed as normal app libraries. The phone runs it like any other app.</p>
 <p><img src="/blog/images/palworld-iphone/pipeline.svg" alt="The pipeline: the game's files are translated by FEX on a Mac, joined, signed and run on the iPhone. Code nobody translated yet is recorded and goes into the next build." loading="lazy"></p>
 <p>The hard part is finding all the code. A program isn&#39;t read front to back. It jumps around, and some jump targets are only computed while it runs. Miss one and the game stops. It took three methods:</p>
 <ul>
@@ -124,7 +124,7 @@
 <p><em>Times are US Eastern, from the work session&#39;s timestamps.</em></p>
 <p>Getting from a black screen to the title screen took 20 hours. I was standing in the world 13 minutes after that, because the missing code had already been collected by then.</p>
 <p>The first time I walked around, it ran at 17.6 fps. I assumed translated code was slow. Measuring said otherwise: the graphics chip was 99% busy and needed 69 ms a frame, while the main game thread worked about a third of the time.</p>
-<p>So the wins came from the graphics layer. DXMT sees everything the game draws, and I can change it without touching the game. Distant ground was being drawn at close-up detail. The game asked iOS for graphics memory thousands of times a second. The 3D world now renders at 60% size while text and menus stay sharp.</p>
+<p>So the wins came from the graphics layer. <a href="https://github.com/3Shain/dxmt">DXMT</a> sees everything the game draws, and I can change it without touching the game. Distant ground was being drawn at close-up detail. The game asked iOS for graphics memory thousands of times a second. The 3D world now renders at 60% size while text and menus stay sharp.</p>
 <p><img src="/blog/images/palworld-iphone/fps-by-step.png" alt="Frame rate step by step in the same quiet spot, from 17.6 to 42.7 fps" loading="lazy"></p>
 <p><em>Same quiet spot, Low settings, iPhone 16 Pro Max, cooled-down phone, no generated frames. One run per step, 27 Dec.</em></p>
 <p>The work behind each frame fell as well:</p>
@@ -169,7 +169,7 @@
 <li><strong>Untested.</strong> Fights, long sessions and sound haven&#39;t had a proper test.</li>
 <li><strong>Unseen code.</strong> Anything nobody has reached yet can still stop the game once.</li>
 </ul>
-<p>If you just want to play PC games on an iPhone today, use Madeira. It doesn&#39;t need a Mac build per game.</p>
+<p>If you just want to play PC games on an iPhone today, use <a href="https://github.com/willfaust/Madeira">Madeira</a>. It doesn&#39;t need a Mac build per game.</p>
 <h2 id="to-conclude">To conclude</h2>
 <p>JIT is the easy way to run PC code on ARM, and iOS only allows it under a debugger. Translating ahead of time and signing the result gets rid of the debugger and the VPN. It costs a lot of build-time work, because everything a JIT fixes on the fly has to be fixed before signing.</p>
 <p>It runs: about 42 real fps in a quiet spot on Low, about 30 in a crowd, and about 60 on screen with generated frames. It isn&#39;t finished.</p>
