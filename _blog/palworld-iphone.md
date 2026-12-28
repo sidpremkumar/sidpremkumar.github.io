@@ -216,6 +216,8 @@ JIT is the easy way to run PC code on ARM, and iOS only allows it under a debugg
 
 It runs: about 42 real fps in a quiet spot on Low, about 30 in a crowd, and about 60 on screen with generated frames. It isn't finished.
 
+One thing worth taking from this even if you never touch an iPhone: when a benchmark can swing 15% between identical runs, compare inside one run. Switch the change on and off and look at the difference.
+
 ## Add your own game
 
 The method, tools, patches and guides are in a public repo: [github.com/sidpremkumar/nojit](https://github.com/sidpremkumar/nojit). There are no game files in it, and it's free for non-commercial use.
@@ -223,5 +225,3 @@ The method, tools, patches and guides are in a public repo: [github.com/sidpremk
 Palworld is the first game. The repo is set up so people can add more: start with [CONTRIBUTING.md](https://github.com/sidpremkumar/nojit/blob/main/CONTRIBUTING.md) and the step-by-step guide in [docs/adding-a-game.md](https://github.com/sidpremkumar/nojit/blob/main/docs/adding-a-game.md). It also includes agent skills that say what to measure and what to optimize, and they're meant to be updated as people learn more.
 
 It's rough. You need a Mac, Xcode and your own copy of the game, and getting a new game building takes real work. If you try one, I'd like to hear how it went.
-
-One thing worth taking from this even if you never touch an iPhone: when a benchmark can swing 15% between identical runs, compare inside one run. Switch the change on and off and look at the difference.
