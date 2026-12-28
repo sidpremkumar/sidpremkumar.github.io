@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 312" width="720" height="312" role="img" aria-label="Pieces of game code found by each method: 421,783 from function tables, 229,000 from one recording pass, 10,859 from jump tables" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+<style>
+text{fill:#1d1d1f} .m{fill:#6e6e73} .t{font-size:21px;font-weight:700} .s{font-size:14px} .b{font-size:14px} .bb{font-size:14px;font-weight:600} .w{fill:#fff}
+.box{fill:#f5f5f7;stroke:#d2d2d7;stroke-width:1} .hi{fill:#eaf3fd;stroke:#247ee0;stroke-width:1.5} .arrow{stroke:#6e6e73;stroke-width:1.5;fill:none}
+.g{transform-box:fill-box;transform-origin:left;animation:g 1.4s ease-out both}@keyframes g{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.flow{stroke-dasharray:6 6;animation:f 1.2s linear infinite}@keyframes f{to{stroke-dashoffset:-12}}
+
+@media (prefers-reduced-motion: reduce){*{animation:none!important;opacity:1!important}}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6e6e73"/></marker></defs>
+<rect width="720" height="312" fill="#fff"/>
+<text class="t" x="24" y="40">Finding the code before the game runs</text><text class="s m" x="24" y="62">Signed code cannot be translated on the phone, so every piece has to be found first.</text>
+<text class="bb" x="24" y="96">The game's own function tables</text><rect class="g" x="24" y="106" width="380" height="14" rx="7" fill="#247ee0"/><text class="s" x="416" y="118">421,783 starting points</text><text class="bb" x="24" y="170">Recording, by loading every library once</text><rect class="g" x="24" y="180" width="206" height="14" rx="7" fill="#247ee0"/><text class="s" x="242" y="192">229,000 pieces</text><text class="s m" x="24" y="214">About as much as 350 ordinary play-and-record rounds</text><text class="bb" x="24" y="244">Jump tables read from the files</text><rect class="g" x="24" y="254" width="10" height="14" rx="7" fill="#247ee0"/><text class="s" x="46" y="266">10,859 places</text><text class="s m" x="24" y="288">One per 4-minute round would have taken about a month</text>
+</svg>

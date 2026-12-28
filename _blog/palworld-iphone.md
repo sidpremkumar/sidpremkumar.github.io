@@ -17,6 +17,8 @@ A few things up front:
 - It builds on [Madeira](https://github.com/willfaust/Madeira), an open-source project that combines [Wine](https://www.winehq.org/), [FEX](https://github.com/FEX-Emu/FEX) and [DXMT](https://github.com/3Shain/dxmt) on iOS. Most of the hard pieces already existed.
 - I did this with an AI coding agent.
 
+<!-- screen recording goes here -->
+
 ## Why a PC game doesn't just run on an iPhone
 
 Palworld is built for a PC processor, for Windows, and for Windows' graphics system. An iPhone has none of the three. Open-source projects already bridge each of those gaps, and Madeira puts them together in one iOS app.
@@ -68,9 +70,19 @@ The hard part is finding all the code. A program isn't read front to back. It ju
 - **Jump tables read out of the files.** One sweep found 10,859 missing places. Found one per 4-minute round, that would have been about a month.
 - **Recording.** Run the game, note what was missing, rebuild, repeat.
 
+Here is how much each method found:
+
+![Pieces of game code found by each method: 421,783 from function tables, 229,000 from one recording pass, 10,859 from jump tables](/blog/images/palworld-iphone/finding-code.svg)
+
+*Counts from the build notes. Each method catches code the others miss.*
+
 To check the translation, I ran original and translated code side by side on the Mac with random inputs. 99.92% of 78,638 runs matched. That's strong evidence, not proof, and one rounding difference is still open.
 
 Steam's part stayed as it is. The game starts inside a wrapper made by Steam that checks ownership and unpacks the real code. I translated the wrapper's own code and let it run. Valve's client runs inside the app, I sign in, and Steam confirms I own the game. Nothing was removed, patched or faked.
+
+![How the game starts: you sign in with Valve's client, Steam checks ownership, Steam's wrapper unpacks the game code, the game starts. Nothing is removed, patched or faked.](/blog/images/palworld-iphone/steam-start.svg)
+
+*The start-up path, the same one a PC uses.*
 
 ## What broke: signed code can't fix itself
 
@@ -92,6 +104,12 @@ Yes. It goes from launch into the world with no JIT, VPN or debugger. The whole 
 
 *Active time adds up gaps of 10 minutes or less between events in the work session.*
 
+The same four days as a list of firsts:
+
+![Timeline from 24 to 28 December: Madeira with JIT, first signed code, first game frame, title screen, in the world, 42.7 fps and frame generation](/blog/images/palworld-iphone/timeline.svg)
+
+*Times are US Eastern, from the work session's timestamps.*
+
 Getting from a black screen to the title screen took 20 hours. I was standing in the world 13 minutes after that, because the missing code had already been collected by then.
 
 The first time I walked around, it ran at 17.6 fps. I assumed translated code was slow. Measuring said otherwise: the graphics chip was 99% busy and needed 69 ms a frame, while the main game thread worked about a third of the time.
@@ -102,11 +120,33 @@ So the wins came from the graphics layer. DXMT sees everything the game draws, a
 
 *Same quiet spot, Low settings, iPhone 16 Pro Max, cooled-down phone, no generated frames. One run per step, 27 Dec.*
 
+The work behind each frame fell as well:
+
+![Work per frame in the same quiet spot fell between the first and latest build: instructions 43 percent, processor time 35 percent, energy 48 percent](/blog/images/palworld-iphone/work-per-frame.svg)
+
+*Same quiet spot, iPhone 16 Pro Max, Low settings. First against last build measured this way.*
+
+And this is how it varies by scene:
+
+![Real frames a second by scene on the iPhone 16 Pro Max: 52.3 in a small base, 43.8 in a large base, 42.7 in the quiet spot, 41.5 in a meadow, 31.9 with 6 times the Pals, 29.8 with 20 times the Pals, about 21 on High](/blog/images/palworld-iphone/scenes.svg)
+
+*iPhone 16 Pro Max, no generated frames. Single runs on different builds, so read it as a rough map.*
+
 To be fair to JIT: most of that gain would help a JIT build too. Translating ahead of time removed the debugger and the VPN. It didn't make the game faster by itself.
 
 ## How I measured
 
 Two runs with identical settings can differ by up to 15% (32.8 and 38.3 ms a frame in one pair). Heat, scenery and wandering Pals all move the number. When the phone gets hot, iOS cuts the fast cores from about 3.9 GHz to 1.3.
+
+![Two identical runs gave 32.8 and 38.3 milliseconds a frame, so settings are compared by switching them on and off inside one run](/blog/images/palworld-iphone/run-noise.svg)
+
+*Crowd world, iPhone 16 Pro Max, Low settings, 28 Dec. Lower is faster.*
+
+Heat matters just as much. The same fix looked useless on a rested phone and large on a hot one:
+
+![The same change measured on a rested phone gave 32.0 then 31.4 fps, no gain; on a hot phone it gave 15.8 then 22.2 fps](/blog/images/palworld-iphone/heat.svg)
+
+*iPhone 16 Pro Max, Low settings, single runs.*
 
 So the tests I trust switch one change on and off many times inside a single run:
 
