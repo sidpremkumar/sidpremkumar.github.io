@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 286" width="720" height="286" role="img" aria-label="Work per frame in the same quiet spot fell between the first and latest build: instructions 43 percent, processor time 35 percent, energy 48 percent" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+<style>
+text{fill:#1d1d1f} .m{fill:#6e6e73} .t{font-size:21px;font-weight:700} .s{font-size:14px} .b{font-size:14px} .bb{font-size:14px;font-weight:600} .w{fill:#fff}
+.box{fill:#f5f5f7;stroke:#d2d2d7;stroke-width:1} .hi{fill:#eaf3fd;stroke:#247ee0;stroke-width:1.5} .arrow{stroke:#6e6e73;stroke-width:1.5;fill:none}
+.g{transform-box:fill-box;transform-origin:left;animation:g 1.4s ease-out both}@keyframes g{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.flow{stroke-dasharray:6 6;animation:f 1.2s linear infinite}@keyframes f{to{stroke-dashoffset:-12}}
+
+@media (prefers-reduced-motion: reduce){*{animation:none!important;opacity:1!important}}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6e6e73"/></marker></defs>
+<rect width="720" height="286" fill="#fff"/>
+<text class="t" x="24" y="40">Work per frame went down</text><text class="s m" x="24" y="62">Same quiet spot. The first build is the full bar. Frame rate swings with heat; work per frame hardly does.</text>
+<text class="bb" x="24" y="104">Instructions</text><text class="s m" x="170" y="104">first build</text><rect x="250" y="92" width="380" height="14" rx="7" fill="#c7cad1"/><text class="s m" x="170" y="126">latest build</text><rect class="g" x="250" y="114" width="217" height="14" rx="7" fill="#247ee0"/><text class="s" x="477" y="126">43% fewer</text><text class="bb" x="24" y="166">Processor time</text><text class="s m" x="170" y="166">first build</text><rect x="250" y="154" width="380" height="14" rx="7" fill="#c7cad1"/><text class="s m" x="170" y="188">latest build</text><rect class="g" x="250" y="176" width="247" height="14" rx="7" fill="#247ee0"/><text class="s" x="507" y="188">35% less</text><text class="bb" x="24" y="228">Energy</text><text class="s m" x="170" y="228">first build</text><rect x="250" y="216" width="380" height="14" rx="7" fill="#c7cad1"/><text class="s m" x="170" y="250">latest build</text><rect class="g" x="250" y="238" width="198" height="14" rx="7" fill="#247ee0"/><text class="s" x="458" y="250">48% less</text>
+</svg>

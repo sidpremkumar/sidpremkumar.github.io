@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 244" width="720" height="244" role="img" aria-label="The same change measured on a rested phone gave 32.0 then 31.4 fps, no gain; on a hot phone it gave 15.8 then 22.2 fps" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+<style>
+text{fill:#1d1d1f} .m{fill:#6e6e73} .t{font-size:21px;font-weight:700} .s{font-size:14px} .b{font-size:14px} .bb{font-size:14px;font-weight:600} .w{fill:#fff}
+.box{fill:#f5f5f7;stroke:#d2d2d7;stroke-width:1} .hi{fill:#eaf3fd;stroke:#247ee0;stroke-width:1.5} .arrow{stroke:#6e6e73;stroke-width:1.5;fill:none}
+.g{transform-box:fill-box;transform-origin:left;animation:g 1.4s ease-out both}@keyframes g{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.flow{stroke-dasharray:6 6;animation:f 1.2s linear infinite}@keyframes f{to{stroke-dashoffset:-12}}
+
+@media (prefers-reduced-motion: reduce){*{animation:none!important;opacity:1!important}}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6e6e73"/></marker></defs>
+<rect width="720" height="244" fill="#fff"/>
+<text class="t" x="24" y="40">The same fix, on a rested phone and a hot one</text><text class="s m" x="24" y="62">Real fps before and after reusing memory blocks and moving helper threads to the slower cores.</text>
+<text class="bb" x="24" y="104">Rested phone</text><text class="s m" x="150" y="104">before</text><rect class="g" x="220" y="92" width="288" height="14" rx="7" fill="#c7cad1"/><text class="s" x="518" y="104">32.0</text><text class="s m" x="150" y="126">after</text><rect class="g" x="220" y="114" width="283" height="14" rx="7" fill="#247ee0"/><text class="s" x="513" y="126">31.4</text><text class="bb" x="568" y="115">no gain</text><text class="bb" x="24" y="178">Hot phone</text><text class="s m" x="150" y="178">before</text><rect class="g" x="220" y="166" width="142" height="14" rx="7" fill="#c7cad1"/><text class="s" x="372" y="178">15.8</text><text class="s m" x="150" y="200">after</text><rect class="g" x="220" y="188" width="200" height="14" rx="7" fill="#247ee0"/><text class="s" x="430" y="200">22.2</text><text class="bb" x="480" y="189">+6.4 fps</text>
+</svg>
