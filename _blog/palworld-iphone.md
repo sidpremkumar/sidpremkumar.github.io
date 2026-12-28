@@ -21,7 +21,7 @@ A few things up front:
 
 ## Why a PC game doesn't just run on an iPhone
 
-Palworld is built for a PC processor, for Windows, and for Windows' graphics system. An iPhone has none of the three. Open-source projects already bridge each of those gaps, and Madeira puts them together in one iOS app.
+Palworld is built for a PC processor, for Windows, and for Windows' graphics system. An iPhone has none of the three. Open-source projects already bridge each of those gaps, and [Madeira](https://github.com/willfaust/Madeira) puts them together in one iOS app.
 
 The fourth gap is an iOS rule: an app may only run code that was signed before it was installed.
 
