@@ -77,7 +77,7 @@ I moved the translation onto a Mac. [FEX](https://github.com/FEX-Emu/FEX), the s
 The hard part is finding all the code. A program isn't read front to back. It jumps around, and some jump targets are only computed while it runs. Miss one and the game stops. It took three methods:
 
 - **The game's own function tables.** Windows programs list their functions for error handling. That gave 421,783 starting points.
-- **Jump tables read out of the files.** One sweep found 10,859 missing places. Found one per 4-minute round, that would have been about a month.
+- **Jump tables read out of the files.** A jump table is a list of addresses the game picks from while it runs, like "if the item is a sword go here, a bow go there". The translator can't see where those jumps land by following the code, because the destination is only looked up at the last moment. Reading the lists straight out of the files found 10,859 places in one sweep. Finding them one crash at a time, at one per 4-minute round, would have taken about a month.
 - **Recording.** Run the game, note what was missing, rebuild, repeat.
 
 Here is how much each method found:
