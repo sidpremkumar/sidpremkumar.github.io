@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 400" width="480" height="400" role="img" aria-label="In a crowd the main thread is busy about 90 percent of the time while the graphics chip is busy 39 percent and waits the rest" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+<style>
+text{fill:#1d1d1f} .m{fill:#6e6e73} .t{font-size:23px;font-weight:700} .s{font-size:15px} .b{font-size:17px} .bb{font-size:18px;font-weight:700}
+.box{fill:#f5f5f7;stroke:#d2d2d7;stroke-width:1} .ok{fill:#e7f5ec;stroke:#2e9e5b;stroke-width:1.5} .no{fill:#fdecea;stroke:#c9342b;stroke-width:1.5} .arrow{stroke:#6e6e73;stroke-width:1.5;fill:none}
+.g{fill:#1f7a45} .r{fill:#b02a22}
+.f1{transform-box:fill-box;transform-origin:left center;animation:f1 4s linear infinite both}@keyframes f1{0%{transform:scaleX(0)}90%{transform:scaleX(1)}100%{transform:scaleX(1)}}
+.f2{transform-box:fill-box;transform-origin:left center;animation:f2 4s linear infinite both}@keyframes f2{0%{transform:scaleX(0);opacity:1}39%{transform:scaleX(1);opacity:1}42%,100%{transform:scaleX(1);opacity:0}}
+.w{animation:w 4s linear infinite both}@keyframes w{0%,40%{opacity:0}46%,96%{opacity:1}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6e6e73"/></marker></defs>
+<rect width="480" height="400" fill="#fff"/>
+<text class="t" x="24" y="38">One busy worker sets the pace</text><text class="s m" x="24" y="62">In a crowd, drawing waits for the game's thinking.</text>
+<rect class="box" x="24" y="80" width="432" height="112" rx="10"/><text class="bb" x="40" y="110">Main thread</text><text class="b r" x="440" y="110" text-anchor="end" font-weight="700">busy about 90%</text>
+<text class="s m" x="40" y="134">the one lane most of the game's logic runs in</text>
+<rect x="40" y="150" width="400" height="22" rx="6" fill="#e5e5ea"/><rect class="f1" x="40" y="150" width="400" height="22" rx="6" fill="#c9342b"/>
+<path class="arrow" d="M240,196 L240,226" marker-end="url(#ah)"/><text class="s m" x="254" y="216">hands over each frame</text>
+<rect class="box" x="24" y="232" width="432" height="112" rx="10"/><text class="bb" x="40" y="262">Graphics chip</text><text class="b g" x="440" y="262" text-anchor="end" font-weight="700">busy 39%</text>
+<text class="s m" x="40" y="286">draws the picture</text>
+<rect x="40" y="302" width="400" height="22" rx="6" fill="#e5e5ea"/><rect class="f2" x="40" y="302" width="400" height="22" rx="6" fill="#2e9e5b"/><text class="s m w" x="240" y="318" text-anchor="middle">waiting...</text>
+<text class="s m" x="24" y="372">Test world with 20 times the wild Pals.</text>
+</svg>

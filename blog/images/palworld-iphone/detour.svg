@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 350" width="480" height="350" role="img" aria-label="Before the fix every visit took a slow detour through the operating system, 6.5 million times in one test run. After fixing on the Mac the path is straight and 10 detours are left." font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+<style>
+text{fill:#1d1d1f} .m{fill:#6e6e73} .t{font-size:23px;font-weight:700} .s{font-size:15px} .b{font-size:17px} .bb{font-size:18px;font-weight:700}
+.box{fill:#f5f5f7;stroke:#d2d2d7;stroke-width:1} .ok{fill:#e7f5ec;stroke:#2e9e5b;stroke-width:1.5} .no{fill:#fdecea;stroke:#c9342b;stroke-width:1.5} .arrow{stroke:#6e6e73;stroke-width:1.5;fill:none}
+.g{fill:#1f7a45} .r{fill:#b02a22}
+.dt{animation:dt 5s linear infinite both}@keyframes dt{0%{transform:translate(0,0)}12%{transform:translate(150px,0)}24%{transform:translate(150px,-52px)}76%{transform:translate(250px,-52px)}88%{transform:translate(250px,0)}100%{transform:translate(400px,0)}}
+.fs{animation:fs 1.25s linear infinite both}@keyframes fs{0%{transform:translateX(0)}100%{transform:translateX(400px)}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6e6e73"/></marker></defs>
+<rect width="480" height="350" fill="#fff"/>
+<text class="t" x="24" y="38">A slow detour, millions of times</text><text class="s m" x="24" y="62">JIT fixes the road after the first trip. Sealed code can't.</text>
+<text class="bb" x="24" y="100">Before</text><text class="s m" x="240" y="122" text-anchor="middle">asks the operating system (slow)</text>
+<path d="M40,184 L190,184 M290,184 L440,184" stroke="#d2d2d7" stroke-width="3"/><path d="M190,184 L190,132 L290,132 L290,184" stroke="#c9342b" stroke-width="3" fill="none" stroke-dasharray="6 5"/>
+<path d="M228,172 l24,24 M252,172 l-24,24" stroke="#c9342b" stroke-width="3"/>
+<circle class="dt" cx="40" cy="184" r="9" fill="#247ee0"/>
+<text class="b r" x="24" y="218" font-weight="700">6.5 million detours in one test run</text>
+<text class="bb" x="24" y="266">After fixing it on the Mac</text>
+<path d="M40,296 L440,296" stroke="#2e9e5b" stroke-width="3"/><circle class="fs" cx="40" cy="296" r="9" fill="#247ee0"/>
+<text class="b g" x="24" y="330" font-weight="700">10 detours left</text>
+</svg>

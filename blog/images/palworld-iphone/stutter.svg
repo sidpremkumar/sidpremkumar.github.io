@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 260" width="480" height="260" role="img" aria-label="A stutter: the picture moves smoothly, pauses once when you walk into a new area, then moves smoothly again. The cause has not been found yet." font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+<style>
+text{fill:#1d1d1f} .m{fill:#6e6e73} .t{font-size:23px;font-weight:700} .s{font-size:15px} .b{font-size:17px} .bb{font-size:18px;font-weight:700}
+.box{fill:#f5f5f7;stroke:#d2d2d7;stroke-width:1} .ok{fill:#e7f5ec;stroke:#2e9e5b;stroke-width:1.5} .no{fill:#fdecea;stroke:#c9342b;stroke-width:1.5} .arrow{stroke:#6e6e73;stroke-width:1.5;fill:none}
+.g{fill:#1f7a45} .r{fill:#b02a22}
+.sd{animation:sd 5s linear infinite both}@keyframes sd{0%{transform:translateX(0)}32%{transform:translateX(160px)}60%{transform:translateX(160px)}100%{transform:translateX(400px)}}
+.pz{animation:pz 5s linear infinite both}@keyframes pz{0%,31%{opacity:.25}33%,59%{opacity:1}61%,100%{opacity:.25}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6e6e73"/></marker></defs>
+<rect width="480" height="260" fill="#fff"/>
+<text class="t" x="24" y="38">What a stutter looks like</text><text class="s m" x="24" y="62">Smooth, one pause when you walk into a new area, smooth.</text>
+<path d="M40,154 L440,154" stroke="#d2d2d7" stroke-width="2"/><path d="M40,146 L40,162" stroke="#d2d2d7" stroke-width="2"/><path d="M65,146 L65,162" stroke="#d2d2d7" stroke-width="2"/><path d="M90,146 L90,162" stroke="#d2d2d7" stroke-width="2"/><path d="M115,146 L115,162" stroke="#d2d2d7" stroke-width="2"/><path d="M140,146 L140,162" stroke="#d2d2d7" stroke-width="2"/><path d="M165,146 L165,162" stroke="#d2d2d7" stroke-width="2"/><path d="M190,146 L190,162" stroke="#d2d2d7" stroke-width="2"/><path d="M215,146 L215,162" stroke="#d2d2d7" stroke-width="2"/><path d="M240,146 L240,162" stroke="#d2d2d7" stroke-width="2"/><path d="M265,146 L265,162" stroke="#d2d2d7" stroke-width="2"/><path d="M290,146 L290,162" stroke="#d2d2d7" stroke-width="2"/><path d="M315,146 L315,162" stroke="#d2d2d7" stroke-width="2"/><path d="M340,146 L340,162" stroke="#d2d2d7" stroke-width="2"/><path d="M365,146 L365,162" stroke="#d2d2d7" stroke-width="2"/><path d="M390,146 L390,162" stroke="#d2d2d7" stroke-width="2"/><path d="M415,146 L415,162" stroke="#d2d2d7" stroke-width="2"/><path d="M440,146 L440,162" stroke="#d2d2d7" stroke-width="2"/><circle class="sd" cx="40" cy="154" r="11" fill="#247ee0"/>
+<text class="b m" x="110" y="124" text-anchor="middle">smooth</text><text class="bb r pz" x="200" y="124" text-anchor="middle">pause</text><text class="b m" x="330" y="124" text-anchor="middle">smooth</text>
+<text class="s m" x="24" y="206">The dot is the picture on screen moving along.</text><text class="s m" x="24" y="230">I haven't found the cause yet.</text>
+</svg>
