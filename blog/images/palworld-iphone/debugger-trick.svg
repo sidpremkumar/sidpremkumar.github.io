@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 700" width="720" height="700" role="img" aria-label="What the debugger trick does: iOS refuses code written after install, allows it when a debugger is attached, JIT apps make the phone debug itself through a pairing file and a looped VPN, and ahead-of-time code needs none of it" font-family="-apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif">
+<style>
+text{fill:#1d1d1f} .m{fill:#6e6e73} .t{font-size:21px;font-weight:700} .s{font-size:14px} .b{font-size:14px} .bb{font-size:15px;font-weight:600}
+.box{fill:#f5f5f7;stroke:#d2d2d7;stroke-width:1} .ok{fill:#e7f5ec;stroke:#2e9e5b;stroke-width:1.5} .no{fill:#fdecea;stroke:#c9342b;stroke-width:1.5} .dbg{fill:#fff4d6;stroke:#c98a00;stroke-width:1.5} .arrow{stroke:#6e6e73;stroke-width:1.5;fill:none}
+.d1{animation:a1 3.6s linear infinite both}@keyframes a1{0%{transform:translateX(0);opacity:0}8%{opacity:1}70%{transform:translateX(196px);opacity:1}85%,100%{transform:translateX(196px);opacity:0}}
+.d2{animation:a2 3.6s linear infinite both}@keyframes a2{0%{transform:translateX(0);opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:translateX(250px);opacity:0}}
+.d4{animation:a4 3.6s linear infinite both}@keyframes a4{0%{transform:translateX(0);opacity:0}8%{opacity:1}92%{opacity:1}100%{transform:translateX(250px);opacity:0}}
+.loop{stroke-dasharray:6 6;animation:dash 1.2s linear infinite}@keyframes dash{to{stroke-dashoffset:-24}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6e6e73"/></marker>
+<marker id="ay" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c98a00"/></marker></defs>
+<rect width="720" height="700" fill="#fff"/>
+<text class="t" x="24" y="40">What the debugger trick does</text><text class="s m" x="24" y="62">Why JIT apps on iOS need a pairing step and a VPN app. Each square is a piece of new code.</text>
+<circle cx="38" cy="99" r="13" fill="#1d1d1f"/><text x="38" y="104" text-anchor="middle" style="fill:#fff;font-size:14px;font-weight:700">1</text>
+<text class="bb" x="60" y="104">The rule</text><text class="s m" x="60" y="124">iOS only runs code that was signed before the app was installed.</text>
+<rect class="box" x="60" y="140" width="170" height="44" rx="8" />
+<text class="b" x="145.0" y="167.0" text-anchor="middle">App writes new code</text>
+<rect class="no" x="490" y="140" width="206" height="44" rx="8" />
+<text class="b" x="593.0" y="167.0" text-anchor="middle">iOS: not signed, refused</text>
+<path d="M236,162 L484,162" stroke="#d2d2d7" stroke-width="2"/>
+<rect class="d1" x="238" y="156" width="12" height="12" rx="2" fill="#247ee0" style="animation-delay:0.0s"/>
+<rect class="d1" x="238" y="156" width="12" height="12" rx="2" fill="#247ee0" style="animation-delay:1.2s"/>
+<rect class="d1" x="238" y="156" width="12" height="12" rx="2" fill="#247ee0" style="animation-delay:2.4s"/>
+<rect x="452" y="134" width="6" height="56" rx="3" fill="#c9342b"/>
+<circle cx="38" cy="231" r="13" fill="#1d1d1f"/><text x="38" y="236" text-anchor="middle" style="fill:#fff;font-size:14px;font-weight:700">2</text>
+<text class="bb" x="60" y="236">The one exception</text><text class="s m" x="60" y="256">An app with a debugger attached may run code it just wrote. Developers need that to test.</text>
+<rect class="box" x="60" y="272" width="170" height="44" rx="8" />
+<text class="b" x="145.0" y="299.0" text-anchor="middle">App writes new code</text>
+<rect class="ok" x="490" y="272" width="206" height="44" rx="8" />
+<text class="b" x="593.0" y="299.0" text-anchor="middle">iOS: allowed</text>
+<path d="M236,294 L484,294" stroke="#d2d2d7" stroke-width="2"/>
+<rect class="d2" x="238" y="288" width="12" height="12" rx="2" fill="#247ee0" style="animation-delay:0.0s"/>
+<rect class="d2" x="238" y="288" width="12" height="12" rx="2" fill="#247ee0" style="animation-delay:1.2s"/>
+<rect class="d2" x="238" y="288" width="12" height="12" rx="2" fill="#247ee0" style="animation-delay:2.4s"/>
+<rect class="dbg" x="290" y="268" width="130" height="26" rx="8" />
+<text class="s" x="355.0" y="286.0" text-anchor="middle">Debugger attached</text>
+<path d="M290,281 L232,281" stroke="#c98a00" stroke-width="1.5" fill="none" marker-end="url(#ay)"/>
+<circle cx="38" cy="363" r="13" fill="#1d1d1f"/><text x="38" y="368" text-anchor="middle" style="fill:#fff;font-size:14px;font-weight:700">3</text>
+<text class="bb" x="60" y="368">The trick JIT apps use</text><text class="s m" x="60" y="388">The phone attaches a debugger to the app by connecting to itself.</text>
+<rect x="60" y="402" width="300" height="118" rx="14" fill="#fff" stroke="#1d1d1f" stroke-width="1.5"/><text class="s m" x="76" y="422">The iPhone</text>
+<rect class="box" x="76" y="434" width="128" height="40" rx="8" />
+<text class="b" x="140.0" y="459.0" text-anchor="middle">Game app (JIT)</text>
+<rect class="dbg" x="216" y="434" width="128" height="40" rx="8" />
+<text class="b" x="280.0" y="459.0" text-anchor="middle">Debugger</text>
+<path d="M216,454 L206,454" stroke="#c98a00" stroke-width="1.5" fill="none" marker-end="url(#ay)"/>
+<text class="s m" x="210" y="500" text-anchor="middle">needs a pairing step first</text>
+<rect class="box" x="470" y="428" width="226" height="52" rx="8" />
+<text class="s" x="583.0" y="450.0" text-anchor="middle">VPN app that routes the</text>
+<text class="s" x="583.0" y="468.0" text-anchor="middle">connection back to the phone</text>
+<path class="loop" d="M360,442 C410,412 430,432 468,442" stroke="#c98a00" stroke-width="2" fill="none" marker-end="url(#ay)"/>
+<path class="loop" d="M468,468 C430,486 410,498 362,472" stroke="#c98a00" stroke-width="2" fill="none" marker-end="url(#ay)"/>
+<text class="s" x="583" y="502" text-anchor="middle" style="fill:#c9342b;font-weight:600">If this loop is down, there is no JIT</text><text class="s m" x="583" y="520" text-anchor="middle">and the game can't run.</text>
+<circle cx="38" cy="567" r="13" fill="#1d1d1f"/><text x="38" y="572" text-anchor="middle" style="fill:#fff;font-size:14px;font-weight:700">4</text>
+<text class="bb" x="60" y="572">Translate ahead of time instead</text><text class="s m" x="60" y="592">All the code is signed on a Mac before install, so the rule is already met.</text>
+<rect class="box" x="60" y="608" width="170" height="44" rx="8" />
+<text class="b" x="145.0" y="635.0" text-anchor="middle">Signed before install</text>
+<rect class="ok" x="490" y="608" width="206" height="44" rx="8" />
+<text class="b" x="593.0" y="635.0" text-anchor="middle">iOS: runs it</text>
+<path d="M236,630 L484,630" stroke="#d2d2d7" stroke-width="2"/>
+<rect class="d4" x="238" y="624" width="12" height="12" rx="2" fill="#2e9e5b" style="animation-delay:0.0s"/>
+<rect class="d4" x="238" y="624" width="12" height="12" rx="2" fill="#2e9e5b" style="animation-delay:1.2s"/>
+<rect class="d4" x="238" y="624" width="12" height="12" rx="2" fill="#2e9e5b" style="animation-delay:2.4s"/>
+<text class="s m" x="360" y="672" text-anchor="middle">No debugger, no pairing, no VPN.</text>
+</svg>

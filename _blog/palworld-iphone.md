@@ -5,18 +5,19 @@ description: "Palworld is a Windows game for PC processors. I translated it on a
 image: "/blog/images/palworld-iphone/px-banner.png"
 ---
 
-Over four days in December I got Palworld, the PC game from Steam, running on an iPhone 16 Pro Max with no JIT, no debugger and no VPN. In one quiet spot of the world it went from 17.6 to 42.7 real frames a second on Low settings, and with frame generation you see about 60.
+I was on vacation over the holidays, so I spent four days getting Palworld, the PC game from Steam, to run on an iPhone 16 Pro Max with no JIT, no debugger and no VPN. It started at 17.6 real frames a second and ended at 42.7 (same quiet spot in the world, Low settings), and with frame generation you see about 60.
 
 The part I didn't expect: once it ran, the translated game code was not the slow piece. The graphics chip was. In a crowd it's the other way round, and that one I haven't solved.
 
 This post goes through what JIT is and why iOS blocks it, what I tried first, what I built instead, and what still doesn't work.
 
-A few things up front:
+For legal reasons, a few things up front:
 
 - This is for personal use, with my own copy of the game. I'm not sharing the app or any game files.
 - The game's copy protection was left intact. Steam checks that I own the game, same as on a PC.
 - It builds on [Madeira](https://github.com/willfaust/Madeira), an open-source project that combines [Wine](https://www.winehq.org/), [FEX](https://github.com/FEX-Emu/FEX) and [DXMT](https://github.com/3Shain/dxmt) on iOS. Most of the hard pieces already existed.
 - I did this with an AI coding agent.
+- The method, tools and guides are in a public repo, [nojit](https://github.com/sidpremkumar/nojit), set up so you can add other games. More on that at the end.
 
 <!-- screen recording goes here -->
 
@@ -39,7 +40,7 @@ There are two times you can do that:
 - **JIT ("just in time")** translates while the game runs. It takes the next piece of PC code, writes the ARM version into memory, and runs it.
 - **Ahead of time** translates everything before the game starts and ships the result.
 
-JIT is like an interpreter whispering each sentence of a book as you read it. Ahead of time is having the book translated and printed first.
+Say you're handed a book in a language you don't speak. JIT is an interpreter sitting next to you, whispering each sentence in your language as you get to it. Ahead of time is having the whole book translated and printed before you open it. The iPhone's chip is the reader who doesn't speak the PC's language.
 
 JIT is the usual choice because it's easier: you only translate the code the game actually reaches, at the moment it reaches it.
 
@@ -47,7 +48,11 @@ The problem is iOS. Signing means the code is sealed before install, and iOS che
 
 ![JIT translates on the phone while you play and is blocked by iOS unless a debugger is attached. Ahead of time translates and signs on a Mac first.](/blog/images/palworld-iphone/jit-vs-aot.svg)
 
-So every JIT app on iOS needs a way to look like it's being debugged.
+So every JIT app on iOS needs a way to look like it's being debugged. Here's what that trick does, step by step.
+
+![Four steps: iOS refuses code written after install; it allows it when a debugger is attached; JIT apps make the phone attach a debugger to itself through a pairing step and a VPN app that routes back to the phone; code translated and signed ahead of time needs none of that](/blog/images/palworld-iphone/debugger-trick.svg)
+
+*What the debugger exception is and how JIT apps get it. A diagram of the mechanism, not a measurement.*
 
 ## What I tried first: Madeira with JIT
 
@@ -211,6 +216,12 @@ JIT is the easy way to run PC code on ARM, and iOS only allows it under a debugg
 
 It runs: about 42 real fps in a quiet spot on Low, about 30 in a crowd, and about 60 on screen with generated frames. It isn't finished.
 
-I'm preparing a public repo with the method and tools, without any game code.
+## Add your own game
+
+The method, tools, patches and guides are in a public repo: [github.com/sidpremkumar/nojit](https://github.com/sidpremkumar/nojit). There are no game files in it, and it's free for non-commercial use.
+
+Palworld is the first game. The repo is set up so people can add more: start with [CONTRIBUTING.md](https://github.com/sidpremkumar/nojit/blob/main/CONTRIBUTING.md) and the step-by-step guide in [docs/adding-a-game.md](https://github.com/sidpremkumar/nojit/blob/main/docs/adding-a-game.md). It also includes agent skills that say what to measure and what to optimize, and they're meant to be updated as people learn more.
+
+It's rough. You need a Mac, Xcode and your own copy of the game, and getting a new game building takes real work. If you try one, I'd like to hear how it went.
 
 One thing worth taking from this even if you never touch an iPhone: when a benchmark can swing 15% between identical runs, compare inside one run. Switch the change on and off and look at the difference.
