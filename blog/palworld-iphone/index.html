@@ -60,7 +60,7 @@
       <article>
         <a class="back" href="/blog/">← All posts</a>
         <h1>I got Palworld running on an iPhone, no JIT</h1>
-        <div class="meta">Sid Premkumar · <time datetime="2026-12-28">December 28, 2026</time> · 14 min read</div>
+        <div class="meta">Sid Premkumar · <time datetime="2026-12-28">December 28, 2026</time> · 15 min read</div>
         <img class="cover" src="/blog/images/palworld-iphone/px-banner.png" alt="">
         <div class="prose">
 <p>I was on vacation over the holidays, so I spent four days getting Palworld, the PC game from Steam, to run on an iPhone 16 Pro Max with no JIT, no debugger and no VPN. It started at 17.6 real frames a second and ended at 42.7 (same quiet spot in the world, Low settings), and with frame generation you see about 60.</p>
@@ -72,7 +72,7 @@
 <li>The game&#39;s copy protection was left intact. Steam checks that I own the game, same as on a PC.</li>
 <li>It builds on <a href="https://github.com/willfaust/Madeira">Madeira</a>, an open-source project that combines <a href="https://www.winehq.org/">Wine</a>, <a href="https://github.com/FEX-Emu/FEX">FEX</a> and <a href="https://github.com/3Shain/dxmt">DXMT</a> on iOS. Most of the hard pieces already existed.</li>
 <li>I did this with an AI coding agent.</li>
-<li>The method, tools and guides are in a public repo, <a href="https://github.com/sidpremkumar/nojit">nojit</a>, set up so you can add other games. More on that at the end.</li>
+<li>The method, tools and guides are in a public repo, <a href="https://github.com/sidpremkumar/nojit">nojit</a>, set up so you can make your own app for another game and send it back. More on that at the end.</li>
 </ul>
 <!-- screen recording goes here --><h2 id="why-a-pc-game-doesnt-just-run-on-an-iphone">Why a PC game doesn&#39;t just run on an iPhone</h2>
 <p>A PC game expects three things an iPhone doesn&#39;t have:</p>
@@ -223,10 +223,16 @@
 <h2 id="to-conclude">To conclude</h2>
 <p>JIT is the easy way to run a PC game on a phone chip, and an iPhone only allows it while a debugger is attached. Translating the whole game first and sealing it gets rid of the debugger and the VPN. The price is a lot of work on the Mac, because everything a JIT fixes while you play has to be fixed beforehand. And when a test can swing 15% between identical runs, compare inside one run.</p>
 <p>It runs: about 42 real fps in a quiet spot on Low, about 30 in a crowd, and about 60 on screen with generated frames. It isn&#39;t finished.</p>
-<h2 id="add-your-own-game">Add your own game</h2>
-<p>The method, tools, patches and guides are in a public repo: <a href="https://github.com/sidpremkumar/nojit">github.com/sidpremkumar/nojit</a>. There are no game files in it, and it&#39;s free for non-commercial use.</p>
-<p>Palworld is the first game. The repo is set up so people can add more: start with <a href="https://github.com/sidpremkumar/nojit/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a> and the step-by-step guide in <a href="https://github.com/sidpremkumar/nojit/blob/main/docs/adding-a-game.md">docs/adding-a-game.md</a>. It also includes instructions for AI coding agents on what to measure and what to speed up.</p>
-<p>It&#39;s rough. You need a Mac, Xcode and your own copy of the game, and getting a new game building takes real work. If you try one, I&#39;d like to hear how it went.</p>
+<h2 id="make-your-own">Make your own</h2>
+<p>I made my thing and I&#39;m happy with it. Now go make yours.</p>
+<p>Everything I used is in a public repo: <a href="https://github.com/sidpremkumar/nojit">github.com/sidpremkumar/nojit</a>. The method, the tools, the patches and the guides. There are no game files in it, and it&#39;s free for non-commercial use.</p>
+<p>Three ways in:</p>
+<ul>
+<li><strong>Make an app for your game.</strong> Each game is one folder with one settings file. Copy the template, point it at a game you own, and build. Palworld is the first one. The steps are in <a href="https://github.com/sidpremkumar/nojit/blob/main/docs/adding-a-game.md">docs/adding-a-game.md</a>.</li>
+<li><strong>Write your own skill.</strong> The repo has instructions for AI coding agents: how to add a game, what to measure, what to speed up, how to test on a phone safely. If you learn something new, add it or write a new one.</li>
+<li><strong>Send it back.</strong> A new game, a fix, a skill, or just &quot;it starts and then stops at the title screen&quot;. All of it helps the next person. Start with <a href="https://github.com/sidpremkumar/nojit/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</li>
+</ul>
+<p>It&#39;s rough. You need a Mac, Xcode and your own copy of the game, and getting a new game to build takes real work. If you try one, I&#39;d like to hear how it went.</p>
         </div>
       </article>
   </main>
