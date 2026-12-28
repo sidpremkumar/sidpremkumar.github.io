@@ -48,7 +48,7 @@ So every JIT app on iOS needs a way to look like it's being debugged.
 
 ## What I tried first: Madeira with JIT
 
-Madeira uses JIT. To get the debugger exception, the phone connects to its own debugger through a VPN app that routes back to the phone itself, after a pairing step.
+[Madeira](https://github.com/willfaust/Madeira) uses JIT. To get the debugger exception, the phone connects to its own debugger through a VPN app that routes back to the phone itself, after a pairing step.
 
 It works. I didn't like it for two reasons.
 
@@ -60,7 +60,7 @@ So the phone was strong enough. What I wanted was an app you open and play.
 
 ## What I built instead: translate first, then sign
 
-I moved the translation onto a Mac. FEX, the same translator Madeira uses for JIT, runs over Palworld's own Windows files and turns them into ARM code. That code gets signed as normal app libraries. The phone runs it like any other app.
+I moved the translation onto a Mac. [FEX](https://github.com/FEX-Emu/FEX), the same translator [Madeira](https://github.com/willfaust/Madeira) uses for JIT, runs over Palworld's own Windows files and turns them into ARM code. That code gets signed as normal app libraries. The phone runs it like any other app.
 
 ![The pipeline: the game's files are translated by FEX on a Mac, joined, signed and run on the iPhone. Code nobody translated yet is recorded and goes into the next build.](/blog/images/palworld-iphone/pipeline.svg)
 
@@ -114,7 +114,7 @@ Getting from a black screen to the title screen took 20 hours. I was standing in
 
 The first time I walked around, it ran at 17.6 fps. I assumed translated code was slow. Measuring said otherwise: the graphics chip was 99% busy and needed 69 ms a frame, while the main game thread worked about a third of the time.
 
-So the wins came from the graphics layer. DXMT sees everything the game draws, and I can change it without touching the game. Distant ground was being drawn at close-up detail. The game asked iOS for graphics memory thousands of times a second. The 3D world now renders at 60% size while text and menus stay sharp.
+So the wins came from the graphics layer. [DXMT](https://github.com/3Shain/dxmt) sees everything the game draws, and I can change it without touching the game. Distant ground was being drawn at close-up detail. The game asked iOS for graphics memory thousands of times a second. The 3D world now renders at 60% size while text and menus stay sharp.
 
 ![Frame rate step by step in the same quiet spot, from 17.6 to 42.7 fps](/blog/images/palworld-iphone/fps-by-step.png)
 
@@ -194,7 +194,7 @@ The rest:
 - **Untested.** Fights, long sessions and sound haven't had a proper test.
 - **Unseen code.** Anything nobody has reached yet can still stop the game once.
 
-If you just want to play PC games on an iPhone today, use Madeira. It doesn't need a Mac build per game.
+If you just want to play PC games on an iPhone today, use [Madeira](https://github.com/willfaust/Madeira). It doesn't need a Mac build per game.
 
 ## To conclude
 
