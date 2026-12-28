@@ -2,6 +2,7 @@
 title: "I got Palworld running on an iPhone, no JIT"
 date: "2026-12-28"
 description: "Palworld is a Windows game for PC processors. I translated it on a Mac ahead of time so an iPhone runs it as ordinary signed code. What JIT is, why I dropped it, what broke, and the numbers."
+image: "/blog/images/palworld-iphone/px-banner.png"
 ---
 
 Over four days in December I got Palworld, the PC game from Steam, running on an iPhone 16 Pro Max with no JIT, no debugger and no VPN. In one quiet spot of the world it went from 17.6 to 42.7 real frames a second on Low settings, and with frame generation you see about 60.
@@ -28,6 +29,8 @@ The fourth gap is an iOS rule: an app may only run code that was signed before i
 ![Four gaps between a PC game and an iPhone: processor, operating system, graphics, and the rule that only signed code runs](/blog/images/palworld-iphone/four-layers.svg)
 
 ## What even is JIT?
+
+![Pixel art: new pieces of code arrive at a phone and are stopped at a barrier marked signed code only](/blog/images/palworld-iphone/px-jit-blocked.svg)
 
 A processor only understands its own instruction set. A PC uses x86-64, an iPhone uses ARM64. To run PC code on ARM, something has to translate it.
 
@@ -59,6 +62,8 @@ It works. I didn't like it for two reasons.
 So the phone was strong enough. What I wanted was an app you open and play.
 
 ## What I built instead: translate first, then sign
+
+![Pixel art: code leaves a Mac, passes through a signing machine and is accepted by the phone](/blog/images/palworld-iphone/px-sign-first.svg)
 
 I moved the translation onto a Mac. [FEX](https://github.com/FEX-Emu/FEX), the same translator [Madeira](https://github.com/willfaust/Madeira) uses for JIT, runs over Palworld's own Windows files and turns them into ARM code. That code gets signed as normal app libraries. The phone runs it like any other app.
 
@@ -158,6 +163,8 @@ A lot of ideas landed at zero. Telling iOS the app is a game: nothing. Skipping 
 
 ## The 60 is half generated
 
+![Pixel art: a strip of frames that alternates real frames with made-up ones](/blog/images/palworld-iphone/px-frame-generation.svg)
+
 The game draws 30 real frames a second. Between each pair, Apple's MetalFX builds one more from the picture, depth and motion of its neighbors. You see about 60. The controls still respond like 30.
 
 ![Timeline of frames: a real frame every 1/30 of a second, with a generated frame between each pair](/blog/images/palworld-iphone/frame-generation.svg)
@@ -167,6 +174,8 @@ The game draws 30 real frames a second. Between each pair, Apple's MetalFX build
 This had one bug worth mentioning. With frame generation on, the game locked to exactly 20 fps, even in menus where the graphics chip was mostly idle, so it wasn't a speed problem. One game frame was holding two of the screen's three picture buffers, which forced a 50 ms wait. Now each frame holds one.
 
 ## So what's the catch?
+
+![Pixel art: the same phone at 32 fps when cool and 16 fps when hot](/blog/images/palworld-iphone/px-heat.svg)
 
 **It isn't 60 real fps.** A frame would have to fit in 16.7 ms. Graphics alone takes about 22 to 26 ms in a normal scene.
 
