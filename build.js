@@ -28,6 +28,10 @@ vm.runInContext(fs.readFileSync(path.join(ROOT, "content.js"), "utf8"), sandbox)
 const C = sandbox.window.SITE_CONTENT;
 const R = require("./render.js");
 
+// Build the blog, then load its posts into C.writing the same way index.html does.
+const blog = require("./blog.js").build(ROOT, SITE, C);
+vm.runInContext(blog.script, sandbox);
+
 // Last time the site's content changed, as a full ISO 8601 datetime with
 // timezone (Google rejects date-only values for ProfilePage.dateModified).
 // Taken from git so rebuilding unchanged content doesn't churn the output.
@@ -202,6 +206,8 @@ fs.writeFileSync(indexPath, html);
 /* ---------------- sitemap + robots ---------------- */
 const pages = [
   { loc: "/", priority: "1.0", changefreq: "weekly" },
+  { loc: "/blog/", priority: "0.9", changefreq: "weekly", lastmod: blog.posts.map((p) => p.updated || p.date).sort().pop() },
+  ...blog.posts.map((p) => ({ loc: p.path, priority: "0.8", changefreq: "monthly", lastmod: p.updated || p.date })),
   { loc: "/batalla-naval/", priority: "0.8", changefreq: "monthly" },
   { loc: "/batalla-naval/support/", priority: "0.4", changefreq: "yearly" },
   { loc: "/batalla-naval/privacy/", priority: "0.3", changefreq: "yearly" },
@@ -220,7 +226,7 @@ const sitemap =
   pages
     .map(
       (p) =>
-        `  <url>\n    <loc>${SITE}${p.loc}</loc>\n    <lastmod>${modified}</lastmod>\n` +
+        `  <url>\n    <loc>${SITE}${p.loc}</loc>\n    <lastmod>${p.lastmod || modified}</lastmod>\n` +
         `    <changefreq>${p.changefreq}</changefreq>\n    <priority>${p.priority}</priority>${imageTags(p.loc)}\n  </url>`
     )
     .join("\n") +
@@ -234,5 +240,5 @@ fs.writeFileSync(
 
 console.log(
   `prerendered ${Object.keys(blocks).length} blocks · ${C.work.length} jobs · ` +
-    `${C.apps.length} apps · ${C.videos.length} videos · sitemap ${pages.length} urls`
+    `${C.apps.length} apps · ${C.videos.length} videos · ${blog.posts.length} blog posts · sitemap ${pages.length} urls`
 );

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Sid Premkumar's Blog</title>
+    <link>https://sidpremkumar.com/blog/</link>
+    <atom:link href="https://sidpremkumar.com/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Notes on infrastructure, Kubernetes, AI agents and side projects by Sid Premkumar, a software engineer in New York.</description>
+    <language>en-us</language>
+  </channel>
+</rss>

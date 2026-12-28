@@ -67,6 +67,7 @@
 
   var R = {
     esc: esc,
+    longDate: longDate,
     writingByDate: writingByDate,
 
     about: function (C) {
@@ -165,7 +166,7 @@
       return (
         '<div class="browser-page">' +
         "<h2>Writing</h2>" +
-        '<p class="browser-subtitle">Posts aggregated from everywhere I write, newest first.</p>' +
+        '<p class="browser-subtitle">Posts aggregated from everywhere I write, newest first. <a href="/blog/">Open my blog →</a></p>' +
         writingByDate(C)
           .map(function (post) {
             return (
