@@ -18,7 +18,7 @@
   <meta property="og:url" content="https://sidpremkumar.com/blog/palworld-iphone/">
   <meta property="og:title" content="I got Palworld running on an iPhone, no JIT · Sid Premkumar">
   <meta property="og:description" content="Palworld is a Windows game for PC processors. I translated it on a Mac ahead of time so an iPhone runs it as ordinary signed code. What JIT is, why I dropped it, what broke, and the numbers.">
-  <meta property="og:image" content="https://sidpremkumar.com/images/share-card.png">
+  <meta property="og:image" content="https://sidpremkumar.com/blog/images/palworld-iphone/px-banner.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta property="article:published_time" content="2026-12-28">
   <meta property="article:modified_time" content="2026-12-28">
@@ -34,6 +34,7 @@
   "mainEntityOfPage": "https://sidpremkumar.com/blog/palworld-iphone/",
   "datePublished": "2026-12-28",
   "dateModified": "2026-12-28",
+  "image": "https://sidpremkumar.com/blog/images/palworld-iphone/px-banner.png",
   "isPartOf": {
     "@id": "https://sidpremkumar.com/blog/#blog"
   },
@@ -60,6 +61,7 @@
         <a class="back" href="/blog/">← All posts</a>
         <h1>I got Palworld running on an iPhone, no JIT</h1>
         <div class="meta">Sid Premkumar · <time datetime="2026-12-28">December 28, 2026</time> · 11 min read</div>
+        <img class="cover" src="/blog/images/palworld-iphone/px-banner.png" alt="">
         <div class="prose">
 <p>Over four days in December I got Palworld, the PC game from Steam, running on an iPhone 16 Pro Max with no JIT, no debugger and no VPN. In one quiet spot of the world it went from 17.6 to 42.7 real frames a second on Low settings, and with frame generation you see about 60.</p>
 <p>The part I didn&#39;t expect: once it ran, the translated game code was not the slow piece. The graphics chip was. In a crowd it&#39;s the other way round, and that one I haven&#39;t solved.</p>
@@ -76,6 +78,7 @@
 <p>The fourth gap is an iOS rule: an app may only run code that was signed before it was installed.</p>
 <p><img src="/blog/images/palworld-iphone/four-layers.svg" alt="Four gaps between a PC game and an iPhone: processor, operating system, graphics, and the rule that only signed code runs" loading="lazy"></p>
 <h2 id="what-even-is-jit">What even is JIT?</h2>
+<p><img src="/blog/images/palworld-iphone/px-jit-blocked.svg" alt="Pixel art: new pieces of code arrive at a phone and are stopped at a barrier marked signed code only" loading="lazy"></p>
 <p>A processor only understands its own instruction set. A PC uses x86-64, an iPhone uses ARM64. To run PC code on ARM, something has to translate it.</p>
 <p>There are two times you can do that:</p>
 <ul>
@@ -94,6 +97,7 @@
 <p><strong>The speed.</strong> After a day of setup and memory tuning, walking around the world went from about 1 fps to about 20 fps. That was on a different phone, an iPhone Duo. It hit 55 to 60 fps for the first few seconds, before iOS cut the processor&#39;s power.</p>
 <p>So the phone was strong enough. What I wanted was an app you open and play.</p>
 <h2 id="what-i-built-instead-translate-first-then-sign">What I built instead: translate first, then sign</h2>
+<p><img src="/blog/images/palworld-iphone/px-sign-first.svg" alt="Pixel art: code leaves a Mac, passes through a signing machine and is accepted by the phone" loading="lazy"></p>
 <p>I moved the translation onto a Mac. <a href="https://github.com/FEX-Emu/FEX">FEX</a>, the same translator <a href="https://github.com/willfaust/Madeira">Madeira</a> uses for JIT, runs over Palworld&#39;s own Windows files and turns them into ARM code. That code gets signed as normal app libraries. The phone runs it like any other app.</p>
 <p><img src="/blog/images/palworld-iphone/pipeline.svg" alt="The pipeline: the game's files are translated by FEX on a Mac, joined, signed and run on the iPhone. Code nobody translated yet is recorded and goes into the next build." loading="lazy"></p>
 <p>The hard part is finding all the code. A program isn&#39;t read front to back. It jumps around, and some jump targets are only computed while it runs. Miss one and the game stops. It took three methods:</p>
@@ -146,11 +150,13 @@
 <p><em>Each bar is one run with the change switched on and off repeatedly. iPhone 16 Pro Max, Low settings.</em></p>
 <p>A lot of ideas landed at zero. Telling iOS the app is a game: nothing. Skipping hidden shapes: 0.7 ms at best. Capping at 30 fps to stay cool: steadier, but it heated up just as fast.</p>
 <h2 id="the-60-is-half-generated">The 60 is half generated</h2>
+<p><img src="/blog/images/palworld-iphone/px-frame-generation.svg" alt="Pixel art: a strip of frames that alternates real frames with made-up ones" loading="lazy"></p>
 <p>The game draws 30 real frames a second. Between each pair, Apple&#39;s MetalFX builds one more from the picture, depth and motion of its neighbors. You see about 60. The controls still respond like 30.</p>
 <p><img src="/blog/images/palworld-iphone/frame-generation.svg" alt="Timeline of frames: a real frame every 1/30 of a second, with a generated frame between each pair" loading="lazy"></p>
 <p><em>30 real plus 30 generated held for 5 minutes on a hot phone. iPhone 16 Pro Max, Low settings.</em></p>
 <p>This had one bug worth mentioning. With frame generation on, the game locked to exactly 20 fps, even in menus where the graphics chip was mostly idle, so it wasn&#39;t a speed problem. One game frame was holding two of the screen&#39;s three picture buffers, which forced a 50 ms wait. Now each frame holds one.</p>
 <h2 id="so-whats-the-catch">So what&#39;s the catch?</h2>
+<p><img src="/blog/images/palworld-iphone/px-heat.svg" alt="Pixel art: the same phone at 32 fps when cool and 16 fps when hot" loading="lazy"></p>
 <p><strong>It isn&#39;t 60 real fps.</strong> A frame would have to fit in 16.7 ms. Graphics alone takes about 22 to 26 ms in a normal scene.</p>
 <p><strong>Crowds sit at about 30 real fps.</strong> I built a test world with 20 times the wild Pals. There the graphics chip is idle most of the time and one game thread is the limit.</p>
 <p><img src="/blog/images/palworld-iphone/crowd-limit.svg" alt="In the crowd world the graphics chip is busy 39% of the time and the main game thread about 90% of one core" loading="lazy"></p>
