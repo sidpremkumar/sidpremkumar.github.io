@@ -87,16 +87,18 @@ module.exports = function page({ C, R, activity, jsonld, relme, site }) {
 <meta property="og:url" content="${site}/">
 <meta property="og:title" content="Sid Premkumar · Head of Platform at Vitalize">
 <meta property="og:description" content="${esc(card)}">
-<meta property="og:image" content="${site}/images/linkedin-dp.jpeg">
-<meta property="og:image:alt" content="Portrait of Sid Premkumar">
+<meta property="og:image" content="${site}/images/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pixel art of Sid and his dog on the Brooklyn waterfront at dusk, with the Brooklyn Bridge and Manhattan behind them">
 <meta property="og:locale" content="en_US">
 <meta property="profile:first_name" content="Sid">
 <meta property="profile:last_name" content="Premkumar">
 <meta property="profile:username" content="sidpremkumar">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Sid Premkumar · Head of Platform at Vitalize">
 <meta name="twitter:description" content="${esc(card.split(":")[0])}.">
-<meta name="twitter:image" content="${site}/images/linkedin-dp.jpeg">
+<meta name="twitter:image" content="${site}/images/share-card.png">
 <script>${file("head.js")}</script>
 <link rel="stylesheet" href="${asset("style.css")}">
 ${jsonld}

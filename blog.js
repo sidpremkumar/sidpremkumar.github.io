@@ -107,7 +107,7 @@ function readPosts(root, site) {
 
 /* ---------------- pages ---------------- */
 function page(site, { title, description, url, image, type, jsonld, head = "", main }) {
-  const img = image ? new URL(image, site).href : `${site}/images/linkedin-dp.jpeg`;
+  const img = image ? new URL(image, site).href : `${site}/images/share-card.png`;
   return `<!doctype html>
 <html lang="en">
 ${GENERATED}
@@ -129,7 +129,7 @@ ${GENERATED}
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:image" content="${esc(img)}">
-  <meta name="twitter:card" content="${image ? "summary_large_image" : "summary"}">${head}
+  <meta name="twitter:card" content="summary_large_image">${head}
   <link rel="stylesheet" href="/blog/style.css?v=${CSS_VERSION}">
   <script type="application/ld+json">
 ${JSON.stringify({ "@context": "https://schema.org", ...jsonld }, null, 2).replace(/</g, "\\u003c")}
