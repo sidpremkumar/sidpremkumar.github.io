@@ -5,7 +5,9 @@ description: "Palworld is a Windows game for PC processors. I translated it on a
 image: "/blog/images/palworld-iphone/px-banner.png"
 ---
 
-I was on vacation over the holidays, so I spent four days getting Palworld, the PC game from Steam, to run on an iPhone 16 Pro Max with no JIT, no debugger and no VPN. It started at 17.6 real frames a second and ended at 42.7 (same quiet spot in the world, Low settings), and with frame generation you see about 60.
+Over my holiday vacation I decided to challenge myself and contribute to the new wave of native iOS games. I love Palworld and would love to play it while I travel. So I spent four days getting it, the PC game from Steam, to run on an iPhone with no JIT, no debugger and no VPN.
+
+I tested on two phones, an iPhone 16 Pro Max and an iPhone Duo. On the 16 Pro Max it started at 17.6 real FPS and ended at 42.7 (same quiet spot in the world, Low settings), and with frame generation you see about 60.
 
 If half of those words mean nothing to you, that's fine. Here's the whole thing in 30 seconds:
 
