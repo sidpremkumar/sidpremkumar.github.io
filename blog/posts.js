@@ -6,7 +6,7 @@ window.SITE_CONTENT.writing.unshift({
   "allPostsUrl": "https://sidpremkumar.com/blog/",
   "posts": [
     {
-      "title": "I got Palworld running on an iPhone, no JIT",
+      "title": "I got Palworld running natively on iOS",
       "date": "December 28, 2026",
       "url": "https://sidpremkumar.com/blog/palworld-iphone/",
       "description": "Palworld is a Windows game for PC processors. I translated it on a Mac ahead of time so an iPhone runs it like a normal app. What that means, what broke, and the numbers."

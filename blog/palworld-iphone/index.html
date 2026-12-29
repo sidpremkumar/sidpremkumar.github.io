@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>I got Palworld running on an iPhone, no JIT · Sid Premkumar</title>
+  <title>I got Palworld running natively on iOS · Sid Premkumar</title>
   <meta name="description" content="Palworld is a Windows game for PC processors. I translated it on a Mac ahead of time so an iPhone runs it like a normal app. What that means, what broke, and the numbers.">
   <meta name="author" content="Sid Premkumar">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -16,7 +16,7 @@
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Sid Premkumar">
   <meta property="og:url" content="https://sidpremkumar.com/blog/palworld-iphone/">
-  <meta property="og:title" content="I got Palworld running on an iPhone, no JIT · Sid Premkumar">
+  <meta property="og:title" content="I got Palworld running natively on iOS · Sid Premkumar">
   <meta property="og:description" content="Palworld is a Windows game for PC processors. I translated it on a Mac ahead of time so an iPhone runs it like a normal app. What that means, what broke, and the numbers.">
   <meta property="og:image" content="https://sidpremkumar.com/blog/images/palworld-iphone/px-banner.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "@id": "https://sidpremkumar.com/blog/palworld-iphone/#post",
-  "headline": "I got Palworld running on an iPhone, no JIT",
+  "headline": "I got Palworld running natively on iOS",
   "description": "Palworld is a Windows game for PC processors. I translated it on a Mac ahead of time so an iPhone runs it like a normal app. What that means, what broke, and the numbers.",
   "url": "https://sidpremkumar.com/blog/palworld-iphone/",
   "mainEntityOfPage": "https://sidpremkumar.com/blog/palworld-iphone/",
@@ -60,8 +60,8 @@
   <main>
       <article>
         <a class="back" href="/blog/">← All posts</a>
-        <h1>I got Palworld running on an iPhone, no JIT</h1>
-        <div class="meta">Sid Premkumar · <time datetime="2026-12-28">December 28, 2026</time> · 14 min read</div>
+        <h1>I got Palworld running natively on iOS</h1>
+        <div class="meta">Sid Premkumar · <time datetime="2026-12-28">December 28, 2026</time> · 15 min read</div>
         <img class="cover" src="/blog/images/palworld-iphone/px-banner.png" alt="">
         <div class="prose">
 <p>I was on vacation over the holidays, so I spent four days getting Palworld, the PC game from Steam, to run on an iPhone 16 Pro Max with no JIT, no debugger and no VPN. It started at 17.6 real frames a second and ended at 42.7 (same quiet spot in the world, Low settings), and with frame generation you see about 60.</p>
@@ -106,7 +106,7 @@
 </details><h2 id="what-i-tried-first">What I tried first</h2>
 <p><strong>I tried the JIT way first, with <a href="https://github.com/willfaust/Madeira">Madeira</a>. It works, but two things bothered me.</strong></p>
 <p><strong>The setup.</strong> Getting it running was quick. But it needed two workarounds: custom app signing so iOS would let the game use more memory, and a local VPN app so JIT could switch on. The VPN part has to be running every time you want to play.</p>
-<p><strong>The speed.</strong> Walking around ran at about 1 frame a second at first, and about 20 after a day of tuning. (A frame is one picture on screen. &quot;fps&quot; means frames per second, and more is smoother.) That was on a different phone, an iPhone Duo.</p>
+<p><strong>The speed.</strong> Walking around ran at about 1 FPS (frames per second) at first, and about 20 after a day of tuning. That was on a different phone, an iPhone Duo.</p>
 <p>For the first few seconds it hit 55 to 60 fps, so the phone was strong enough. What I wanted was an app you open and play.</p>
 <h2 id="what-i-built-instead">What I built instead</h2>
 <p><strong>I translate the whole game on a Mac, seal it, and put it on the phone.</strong> No tricks needed, because to the iPhone it&#39;s a normal app.</p>
@@ -125,7 +125,7 @@
 <p><img src="/blog/images/palworld-iphone/finding-code.svg" alt="Pieces of game code found by each method: 421,783 from function tables, 229,000 from one recording pass, 10,859 from jump tables" loading="lazy"></p>
 <p><em>Counts from the build notes. Each method catches code the others miss.</em></p>
 <p>To check the translation, I ran original and translated code side by side on the Mac with random inputs. 99.92% of 78,638 runs matched. That&#39;s strong evidence, not proof, and one rounding difference is still open.</p>
-</details><p><strong>Steam still checks that I own the game.</strong> Valve&#39;s own Steam program runs inside the app and I sign in, same as on a PC. Nothing was removed, patched or faked.</p>
+</details><p><strong>Steam still checks that I own the game.</strong> Valve&#39;s own Steam program runs inside the app and I sign in, same as on a PC. Nothing was removed, patched or faked. This part comes from <a href="https://github.com/willfaust/Madeira">Madeira</a>, which already ran Steam this way.</p>
 <p><img src="/blog/images/palworld-iphone/steam-start.svg" alt="How the game starts: you sign in with Valve's client, Steam checks ownership, Steam's wrapper unpacks the game code, the game starts. Nothing is removed, patched or faked." loading="lazy"></p>
 <h2 id="what-broke">What broke</h2>
 <p><strong>Sealed code can&#39;t fix itself.</strong> A JIT keeps improving its translation while you play. Mine is frozen once it&#39;s sealed, so every fix has to happen on the Mac first.</p>
@@ -139,7 +139,8 @@
 <p><strong>Jumps.</strong> A JIT rewrites a jump to go straight to its target the first time it&#39;s used. Mine all queued at one lock, on every core. Joining the jumps before signing fixed it.</p>
 </details><h2 id="so-did-it-work">So did it work?</h2>
 <p><strong>Yes. You open the app and end up in the world, with no JIT, VPN or debugger.</strong></p>
-<p>The whole thing took about 95 hours on the calendar, about 31 of them active.</p>
+<p>We kept the agent on for about 95 hours. About 31 of them were active work. The rest was waiting for tests, or now and then waiting for me.</p>
+<p>I used the iPhone 16 Pro Max for almost all of it for one reason: it could stay plugged into the Mac, so the agent could build, install, test and try again by itself while I walked away or slept.</p>
 <p><img src="/blog/images/palworld-iphone/timeline.svg" alt="Timeline from 24 to 28 December: Madeira with JIT, first signed code, first game frame, title screen, in the world, 42.7 fps and frame generation" loading="lazy"></p>
 <p><em>Times are US Eastern, from the work session&#39;s timestamps.</em></p>
 <p><strong>Then I made it faster, and the slow part wasn&#39;t what I expected.</strong> The first walk around ran at 17.6 fps. I assumed my translation was slow. I measured, and it wasn&#39;t. Drawing the picture was.</p>
@@ -171,23 +172,23 @@
 <details>
 <summary>For engineers: the one bug this had</summary><p>With frame generation on, the game locked to exactly 20 fps, even in menus where the graphics chip was mostly idle, so it wasn&#39;t a speed problem. One game frame was holding two of the screen&#39;s three picture buffers, which forced a 50 ms wait. Now each frame holds one.</p>
 </details><h2 id="so-whats-the-catch">So what&#39;s the catch?</h2>
-<p><strong>A hot phone is a slow phone.</strong> When the phone heats up it turns its own power down, and the game slows with it.</p>
+<p><strong>A hot phone is a slow phone.</strong> When the phone heats up it turns its own power down, and the game slows with it. This is common with demanding apps like this one, including other native ports such as <a href="https://github.com/seedds/nxnative">nxnative</a> and <a href="https://github.com/cheemu21/kid-with-sword-remake">kid-with-sword-remake</a>. They look great in a demo or a short session and get much slower over a long one.</p>
 <p><img src="/blog/images/palworld-iphone/px-heat.svg" alt="Pixel art: the same phone at 32 fps when cool and 16 fps when hot" loading="lazy"></p>
 <p><strong>It isn&#39;t 60 real fps.</strong> Drawing one picture takes too long for that in a normal scene.</p>
 <p><strong>Crowds sit at about 30 real fps.</strong> I built a test world with 20 times the wild Pals (the game&#39;s creatures). There the problem flips. Drawing is fine, but the game&#39;s thinking can&#39;t keep up, because most of it runs in a single lane and can&#39;t spread across the chip.</p>
 <p><img src="/blog/images/palworld-iphone/main-thread.svg" alt="In a crowd the main thread is busy about 90 percent of the time while the graphics chip is busy 39 percent and waits the rest" loading="lazy"></p>
 <p>I spent most of a day on that and gained about 1 fps. I haven&#39;t solved it.</p>
-<p><strong>Stutters.</strong> The game pauses for a moment when you walk into a new area. Opening the bag is slow too.</p>
-<p><img src="/blog/images/palworld-iphone/stutter.svg" alt="A stutter: the picture moves smoothly, pauses once when you walk into a new area, then moves smoothly again. The cause has not been found yet." loading="lazy"></p>
+<p><strong>Stutters.</strong> The game pauses for a moment when you walk into a new area or see something for the first time. Opening the bag is slow too. One cause is found and half fixed: every 30 seconds the game saves, and each file it opened took about 100 times longer than it should. The other causes are still open.</p>
+<p><img src="/blog/images/palworld-iphone/stutter.svg" alt="A stutter: the picture moves smoothly, pauses once when you walk into a new area, then moves smoothly again." loading="lazy"></p>
 <p><em>An illustration, not a measurement.</em></p>
 <p>The rest:</p>
 <ul>
 <li><strong>You need a Mac.</strong> The app doesn&#39;t download the game by itself, and every game update means translating and installing again.</li>
 <li><strong>High settings are slow.</strong> About 21 real fps in the one spot I checked.</li>
 <li><strong>Online play</strong> shows a network error at the start. Single player is fine.</li>
-<li><strong>Untested.</strong> Fights, long sessions and sound.</li>
+<li><strong>Barely tested.</strong> Combat and long sessions. Sound works now. It was silent at first because the app never asked iOS for permission to play it.</li>
 <li><strong>Unseen code.</strong> Any part of the game nobody has visited yet can still stop it once.</li>
-<li><strong>The JIT comparison isn&#39;t like for like.</strong> My JIT numbers are from the iPhone Duo. I haven&#39;t measured this version on that phone yet.</li>
+<li><strong>The JIT comparison isn&#39;t like for like.</strong> My JIT numbers are from the iPhone Duo and most numbers here are from the iPhone 16 Pro Max. This version runs on the Duo too (the clip at the top), but I&#39;ve only measured it there a few times.</li>
 </ul>
 <p>If you just want to play PC games on an iPhone today, use <a href="https://github.com/willfaust/Madeira">Madeira</a>. It doesn&#39;t need a Mac build per game.</p>
 <details>
@@ -210,7 +211,7 @@
 <p>A lot of ideas did nothing. Telling iOS the app is a game: nothing. Skipping hidden shapes: 0.7 ms at best. Capping at 30 fps to stay cool: steadier, but it heated up just as fast.</p>
 </details><h2 id="to-conclude">To conclude</h2>
 <p>Translating a PC game while you play is the easy way, and an iPhone only allows it through a workaround. Translating the whole game first gets rid of the workaround. The price is a lot of work on the Mac beforehand.</p>
-<p>It runs: about 42 real fps in a quiet spot on Low, about 30 in a crowd, and about 60 on screen with made-up frames in between. It isn&#39;t finished.</p>
+<p>It runs. On an iPhone 16 Pro Max at Low settings: about 42 real fps in a quiet spot, about 30 in a crowd, and about 60 on screen with made-up frames in between. It also runs on the iPhone Duo. It isn&#39;t finished.</p>
 <h2 id="make-your-own">Make your own</h2>
 <p>I made my thing and I&#39;m happy with it. Now go make yours.</p>
 <p>Everything I used is in a public repo: <a href="https://github.com/sidpremkumar/nojit">github.com/sidpremkumar/nojit</a>. The method, the tools, the patches and the guides. There are no game files in it, and it&#39;s free for non-commercial use.</p>
@@ -220,7 +221,7 @@
 <li><strong>Write your own skill.</strong> The repo has instructions for AI coding agents: how to add a game, what to measure, what to speed up, how to test on a phone safely. If you learn something new, add it or write a new one.</li>
 <li><strong>Send it back.</strong> A new game, a fix, a skill, or just &quot;it starts and then stops at the title screen&quot;. All of it helps the next person. Start with <a href="https://github.com/sidpremkumar/nojit/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</li>
 </ul>
-<p>It&#39;s rough. You need a Mac, Xcode and your own copy of the game, and getting a new game to build takes real work. If you try one, I&#39;d like to hear how it went.</p>
+<p>It&#39;s rough. You need a Mac, Xcode and your own copy of the game, and getting a new game to build takes real work. If you try one, I&#39;d love to hear how it went! Feel free to open a pull request with any new learnings 🙂</p>
         </div>
       </article>
   </main>

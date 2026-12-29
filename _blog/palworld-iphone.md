@@ -1,5 +1,5 @@
 ---
-title: "I got Palworld running on an iPhone, no JIT"
+title: "I got Palworld running natively on iOS"
 date: "2026-12-28"
 description: "Palworld is a Windows game for PC processors. I translated it on a Mac ahead of time so an iPhone runs it like a normal app. What that means, what broke, and the numbers."
 image: "/blog/images/palworld-iphone/px-banner.png"
@@ -79,7 +79,7 @@ There is one exception. Developers test their apps with a tool called a debugger
 
 **The setup.** Getting it running was quick. But it needed two workarounds: custom app signing so iOS would let the game use more memory, and a local VPN app so JIT could switch on. The VPN part has to be running every time you want to play.
 
-**The speed.** Walking around ran at about 1 frame a second at first, and about 20 after a day of tuning. (A frame is one picture on screen. "fps" means frames per second, and more is smoother.) That was on a different phone, an iPhone Duo.
+**The speed.** Walking around ran at about 1 FPS (frames per second) at first, and about 20 after a day of tuning. That was on a different phone, an iPhone Duo.
 
 For the first few seconds it hit 55 to 60 fps, so the phone was strong enough. What I wanted was an app you open and play.
 
@@ -114,7 +114,7 @@ To check the translation, I ran original and translated code side by side on the
 
 </details>
 
-**Steam still checks that I own the game.** Valve's own Steam program runs inside the app and I sign in, same as on a PC. Nothing was removed, patched or faked.
+**Steam still checks that I own the game.** Valve's own Steam program runs inside the app and I sign in, same as on a PC. Nothing was removed, patched or faked. This part comes from [Madeira](https://github.com/willfaust/Madeira), which already ran Steam this way.
 
 ![How the game starts: you sign in with Valve's client, Steam checks ownership, Steam's wrapper unpacks the game code, the game starts. Nothing is removed, patched or faked.](/blog/images/palworld-iphone/steam-start.svg)
 
@@ -145,7 +145,9 @@ Fixing those on the Mac cut the wait from opening the app to the menu from 77 se
 
 **Yes. You open the app and end up in the world, with no JIT, VPN or debugger.**
 
-The whole thing took about 95 hours on the calendar, about 31 of them active.
+We kept the agent on for about 95 hours. About 31 of them were active work. The rest was waiting for tests, or now and then waiting for me.
+
+I used the iPhone 16 Pro Max for almost all of it for one reason: it could stay plugged into the Mac, so the agent could build, install, test and try again by itself while I walked away or slept.
 
 ![Timeline from 24 to 28 December: Madeira with JIT, first signed code, first game frame, title screen, in the world, 42.7 fps and frame generation](/blog/images/palworld-iphone/timeline.svg)
 
@@ -209,7 +211,7 @@ With frame generation on, the game locked to exactly 20 fps, even in menus where
 
 ## So what's the catch?
 
-**A hot phone is a slow phone.** When the phone heats up it turns its own power down, and the game slows with it.
+**A hot phone is a slow phone.** When the phone heats up it turns its own power down, and the game slows with it. This is common with demanding apps like this one, including other native ports such as [nxnative](https://github.com/seedds/nxnative) and [kid-with-sword-remake](https://github.com/cheemu21/kid-with-sword-remake). They look great in a demo or a short session and get much slower over a long one.
 
 ![Pixel art: the same phone at 32 fps when cool and 16 fps when hot](/blog/images/palworld-iphone/px-heat.svg)
 
@@ -221,9 +223,9 @@ With frame generation on, the game locked to exactly 20 fps, even in menus where
 
 I spent most of a day on that and gained about 1 fps. I haven't solved it.
 
-**Stutters.** The game pauses for a moment when you walk into a new area. Opening the bag is slow too.
+**Stutters.** The game pauses for a moment when you walk into a new area or see something for the first time. Opening the bag is slow too. One cause is found and half fixed: every 30 seconds the game saves, and each file it opened took about 100 times longer than it should. The other causes are still open.
 
-![A stutter: the picture moves smoothly, pauses once when you walk into a new area, then moves smoothly again. The cause has not been found yet.](/blog/images/palworld-iphone/stutter.svg)
+![A stutter: the picture moves smoothly, pauses once when you walk into a new area, then moves smoothly again.](/blog/images/palworld-iphone/stutter.svg)
 
 *An illustration, not a measurement.*
 
@@ -232,9 +234,9 @@ The rest:
 - **You need a Mac.** The app doesn't download the game by itself, and every game update means translating and installing again.
 - **High settings are slow.** About 21 real fps in the one spot I checked.
 - **Online play** shows a network error at the start. Single player is fine.
-- **Untested.** Fights, long sessions and sound.
+- **Barely tested.** Combat and long sessions. Sound works now. It was silent at first because the app never asked iOS for permission to play it.
 - **Unseen code.** Any part of the game nobody has visited yet can still stop it once.
-- **The JIT comparison isn't like for like.** My JIT numbers are from the iPhone Duo. I haven't measured this version on that phone yet.
+- **The JIT comparison isn't like for like.** My JIT numbers are from the iPhone Duo and most numbers here are from the iPhone 16 Pro Max. This version runs on the Duo too (the clip at the top), but I've only measured it there a few times.
 
 If you just want to play PC games on an iPhone today, use [Madeira](https://github.com/willfaust/Madeira). It doesn't need a Mac build per game.
 
@@ -284,7 +286,7 @@ A lot of ideas did nothing. Telling iOS the app is a game: nothing. Skipping hid
 
 Translating a PC game while you play is the easy way, and an iPhone only allows it through a workaround. Translating the whole game first gets rid of the workaround. The price is a lot of work on the Mac beforehand.
 
-It runs: about 42 real fps in a quiet spot on Low, about 30 in a crowd, and about 60 on screen with made-up frames in between. It isn't finished.
+It runs. On an iPhone 16 Pro Max at Low settings: about 42 real fps in a quiet spot, about 30 in a crowd, and about 60 on screen with made-up frames in between. It also runs on the iPhone Duo. It isn't finished.
 
 ## Make your own
 
@@ -298,4 +300,4 @@ Three ways in:
 - **Write your own skill.** The repo has instructions for AI coding agents: how to add a game, what to measure, what to speed up, how to test on a phone safely. If you learn something new, add it or write a new one.
 - **Send it back.** A new game, a fix, a skill, or just "it starts and then stops at the title screen". All of it helps the next person. Start with [CONTRIBUTING.md](https://github.com/sidpremkumar/nojit/blob/main/CONTRIBUTING.md).
 
-It's rough. You need a Mac, Xcode and your own copy of the game, and getting a new game to build takes real work. If you try one, I'd like to hear how it went.
+It's rough. You need a Mac, Xcode and your own copy of the game, and getting a new game to build takes real work. If you try one, I'd love to hear how it went! Feel free to open a pull request with any new learnings 🙂
