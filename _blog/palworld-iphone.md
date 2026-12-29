@@ -77,7 +77,7 @@ There is one exception. Developers test their apps with a tool called a debugger
 
 **I tried the JIT way first, with [Madeira](https://github.com/willfaust/Madeira). It works, but two things bothered me.**
 
-**The setup.** It took about 30 hours on the calendar (about 3.4 of them active), including copying 40 GB of game onto the phone. And the workaround has to work every time you want to play. I've had setups like this stop working on a plane.
+**The setup.** Getting it running was quick. But it needed two workarounds: custom app signing so iOS would let the game use more memory, and a local VPN app so JIT could switch on. The VPN part has to be running every time you want to play.
 
 **The speed.** Walking around ran at about 1 frame a second at first, and about 20 after a day of tuning. (A frame is one picture on screen. "fps" means frames per second, and more is smoother.) That was on a different phone, an iPhone Duo.
 
