@@ -91,6 +91,14 @@ const graph = [
       addressCountry: "US",
     },
     description: C.about.summary,
+    disambiguatingDescription: C.about.disambiguation,
+    alumniOf: C.about.education.map((e) => ({ "@type": "CollegeOrUniversity", name: e.school, url: e.url })),
+    hasCredential: C.about.education.map((e) => ({
+      "@type": "EducationalOccupationalCredential",
+      name: e.degree,
+      credentialCategory: "degree",
+      recognizedBy: { "@type": "CollegeOrUniversity", name: e.school, url: e.url },
+    })),
     homeLocation: { "@type": "Place", name: "Brooklyn, New York" },
     sameAs: C.about.sameAs.concat(C.apps.map((a) => a.appStoreUrl)),
     knowsAbout: C.skills.flatMap((g) => g.items.map((i) => i.split(" — ")[0])),
@@ -170,11 +178,12 @@ const graph = [
   },
 ];
 
-const jsonld =
+const toJsonld = (nodes) =>
   '<script type="application/ld+json">\n' +
-  JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 2)
+  JSON.stringify({ "@context": "https://schema.org", "@graph": nodes }, null, 2)
     .replace(/</g, "\\u003c") +
   "\n</script>";
+const jsonld = toJsonld(graph);
 
 /* ---------------- homepage and the Mac desktop ---------------- */
 // <link rel="me"> for each profile: another signal that they are all one person.
@@ -182,6 +191,21 @@ const relme = C.about.sameAs.map((u) => `\n  <link rel="me" href="${u}">`).join(
 
 const activity = JSON.parse(fs.readFileSync(path.join(ROOT, "home/activity.json"), "utf8"));
 fs.writeFileSync(path.join(ROOT, "index.html"), require("./home/page.js")({ C, R, activity, jsonld, relme, site: SITE }));
+
+// The About page carries the same Person, so search engines tie both pages to one entity.
+const aboutGraph = [
+  {
+    "@type": "AboutPage",
+    "@id": SITE + "/about/#page",
+    url: SITE + "/about/",
+    name: "About Sid Premkumar",
+    isPartOf: { "@id": SITE + "/#website" },
+    mainEntity: { "@id": personId },
+  },
+  ...graph.filter((n) => n["@type"] === "WebSite" || n["@type"] === "Person"),
+];
+fs.mkdirSync(path.join(ROOT, "about"), { recursive: true });
+fs.writeFileSync(path.join(ROOT, "about/index.html"), require("./home/about.js")({ C, jsonld: toJsonld(aboutGraph), relme, site: SITE }));
 
 const blocks = {
   about: R.about(C),
@@ -205,6 +229,7 @@ fs.writeFileSync(indexPath, html);
 /* ---------------- sitemap + robots ---------------- */
 const pages = [
   { loc: "/", priority: "1.0", changefreq: "weekly" },
+  { loc: "/about/", priority: "0.9", changefreq: "monthly" },
   { loc: "/blog/", priority: "0.9", changefreq: "weekly", lastmod: blog.posts.map((p) => p.updated || p.date).sort().pop() },
   ...blog.posts.map((p) => ({ loc: p.path, priority: "0.8", changefreq: "monthly", lastmod: p.updated || p.date })),
   { loc: "/batalla-naval/", priority: "0.8", changefreq: "monthly" },

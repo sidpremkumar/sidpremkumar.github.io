@@ -22,6 +22,10 @@ window.SITE_CONTENT = {
     summary:
       "Sid Premkumar (Sidhartha Premkumar) is Head of Platform at Vitalize in Brooklyn, New York. " +
       "He founded Skippy, an AI site reliability agent acquired by Vitalize, and co-founded Lytix (Y Combinator W24).",
+    /* One line that tells this Sid Premkumar apart from others with the name
+       (schema.org disambiguatingDescription). */
+    disambiguation: "Software engineer in Brooklyn, New York. Head of Platform at Vitalize, founder of Skippy and co-founder of Lytix (Y Combinator W24).",
+    education: [{ degree: "Master of Science", school: "Boston University", url: "https://www.bu.edu/" }],
     links: [
       { label: "GitHub", url: "https://github.com/sidpremkumar", primary: true },
       { label: "LinkedIn", url: "https://www.linkedin.com/in/sid-premkumar/" },

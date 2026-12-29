@@ -61,3 +61,7 @@ details[open]:not(.shut)>summary .pm::after{transform:rotate(180deg)}
 /* Same heights the scripts settle on, so nothing jumps while loading. */
 @media(max-width:760px){.scene{height:262px}#wx{min-height:48px}}
 .slot .ico:not([data-art]){width:24px;height:24px}
+/* About page */
+.bio{max-width:860px}.intro{display:grid;grid-template-columns:220px minmax(0,1fr);gap:32px;align-items:start;padding:28px 0 36px}.intro img{border:3px solid #2b1a12;border-radius:4px}.intro p{margin-top:12px;font-size:17px}.bio h2{margin-bottom:10px}
+.cv{list-style:none;margin:0;padding:0}.cv li{display:flex;gap:14px;align-items:center;min-height:56px;padding:7px 0;border-bottom:1px solid var(--line)}.cv img{border-radius:8px;border:1px solid var(--line);background:#fff}.cv b{display:block;line-height:1.35}.cv span{font-size:15px;color:var(--soft)}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr);gap:18px;padding-top:12px}.intro img{width:150px;height:150px}}

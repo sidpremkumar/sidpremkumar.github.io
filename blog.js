@@ -139,6 +139,7 @@ ${JSON.stringify({ "@context": "https://schema.org", ...jsonld }, null, 2).repla
   <header class="top">
     <a class="top-name" href="/">Sid Premkumar</a>
     <nav aria-label="Site">
+      <a href="/about/">About</a>
       <a href="/blog/">Blog</a>
       <a href="/blog/feed.xml">RSS</a>
       <a href="https://github.com/sidpremkumar" rel="me">GitHub</a>
