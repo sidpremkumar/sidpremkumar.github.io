@@ -7,7 +7,7 @@ image: "/blog/images/palworld-iphone/px-banner.png"
 
 Over my holiday vacation I decided to challenge myself and contribute to the new wave of native iOS games. I love Palworld and would love to play it while I travel. So I spent four days getting it, the PC game from Steam, to run on an iPhone with no JIT, no debugger and no VPN.
 
-I tested on two phones, an iPhone 16 Pro Max and an iPhone Duo. On the 16 Pro Max it started at 17.6 real FPS and ended at 42.7 (same quiet spot in the world, Low settings), and with frame generation you see about 60.
+I tested on two phones, an iPhone 16 Pro Max and an iPhone Duo. On the 16 Pro Max it started at 17.6 real FPS (frames per second) and ended at 42.7 (same quiet spot in the world, Low settings), and with frame generation you see about 60.
 
 If half of those words mean nothing to you, that's fine. Here's the whole thing in 30 seconds:
 
@@ -81,7 +81,7 @@ There is one exception. Developers test their apps with a tool called a debugger
 
 **The setup.** Getting it running was quick. But it needed two workarounds: custom app signing so iOS would let the game use more memory, and a local VPN app so JIT could switch on. The VPN part has to be running every time you want to play.
 
-**The speed.** Walking around ran at about 1 FPS (frames per second) at first, and about 20 after a day of tuning. That was on a different phone, an iPhone Duo.
+**The speed.** Walking around ran at about 1 FPS at first, and about 20 after a day of tuning. That was on a different phone, an iPhone Duo.
 
 For the first few seconds it hit 55 to 60 fps, so the phone was strong enough. What I wanted was an app you open and play.
 
