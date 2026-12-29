@@ -23,7 +23,11 @@ For legal reasons, a few things up front:
 - I did this with an AI coding agent.
 - The method, tools and guides are in a public repo, [nojit](https://github.com/sidpremkumar/nojit). More on that at the end.
 
-<!-- screen recording goes here -->
+<video controls muted loop playsinline preload="metadata" poster="/blog/images/palworld-iphone/duo-demo.jpg" style="width:100%;max-width:720px;display:block;margin:0 auto">
+  <source src="/blog/images/palworld-iphone/duo-demo.mp4" type="video/mp4">
+</video>
+
+*Palworld running on the iPhone Duo, 29 Dec, no JIT. The counter at the top left is frames per second with frame generation on. The clip has no sound.*
 
 ## Why a PC game doesn't just run on an iPhone
 
