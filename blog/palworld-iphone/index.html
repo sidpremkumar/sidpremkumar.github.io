@@ -64,7 +64,7 @@
         <div class="meta">Sid Premkumar · <time datetime="2026-12-28">December 28, 2026</time> · 15 min read</div>
         <img class="cover" src="/blog/images/palworld-iphone/px-banner.png" alt="">
         <div class="prose">
-<p>Over my holiday vacation I decided to challenge myself and contribute to the new wave of native iOS games. I love Palworld and would love to play it while I travel. So I spent four days getting it, the PC game from Steam, to run on an iPhone with no JIT, no debugger and no VPN.</p>
+<p>While on holiday, I decided to challenge myself and contribute to the new wave of native iOS games. I love Palworld and would love to play it while I travel. So I spent four days getting it, the PC game from Steam, to run on an iPhone with no JIT, no debugger and no VPN.</p>
 <p>I tested on two phones, an iPhone 16 Pro Max and an iPhone Duo. On the 16 Pro Max it started at 17.6 real FPS (frames per second) and ended at 42.7 (same quiet spot in the world, Low settings), and with frame generation you see about 60.</p>
 <p>If half of those words mean nothing to you, that&#39;s fine. Here&#39;s the whole thing in 30 seconds:</p>
 <ul>
@@ -95,7 +95,7 @@
 <summary>For engineers: which project fills which gap</summary><p><a href="https://github.com/FEX-Emu/FEX">FEX</a> translates PC (x86-64) instructions to ARM. <a href="https://www.winehq.org/">Wine</a> answers the game&#39;s Windows calls. <a href="https://github.com/3Shain/dxmt">DXMT</a> turns Direct3D drawing into Metal. Apple&#39;s name for the seal is code signing.</p>
 </details><h2 id="what-even-is-jit">What even is JIT?</h2>
 <p><strong>JIT means translating the game while you play.</strong> The other way is to translate all of it before you start.</p>
-<p>Say you&#39;re handed a book in a language you don&#39;t speak. JIT is an interpreter sitting next to you, whispering each sentence in your language as you get to it. Ahead of time is having the whole book translated and printed before you open it.</p>
+<p>Say you&#39;re handed a book in a language you don&#39;t speak. JIT is an interpreter sitting next to you, whispering each sentence in your language as you reach it. Translating ahead of time is like having the whole book translated and printed before you open it.</p>
 <p><img src="/blog/images/palworld-iphone/px-jit-blocked.svg" alt="Pixel art: new pieces of code arrive at a phone and are stopped at a barrier marked signed code only" loading="lazy"></p>
 <p>JIT is the usual choice because it&#39;s less work. But the code it writes while you play is brand new, so it has no seal, and the iPhone refuses it.</p>
 <p><img src="/blog/images/palworld-iphone/sealed-code.svg" alt="Code sealed before the app was installed runs on the iPhone. Code written while you play has no seal and is refused." loading="lazy"></p>
@@ -110,11 +110,11 @@
 <p><strong>The speed.</strong> Walking around ran at about 1 FPS at first, and about 20 after a day of tuning. That was on a different phone, an iPhone Duo.</p>
 <p>For the first few seconds it hit 55 to 60 fps, so the phone was strong enough. What I wanted was an app you open and play.</p>
 <h2 id="what-i-built-instead">What I built instead</h2>
-<p><strong>I translate the whole game on a Mac, seal it, and put it on the phone.</strong> No tricks needed, because to the iPhone it&#39;s a normal app.</p>
+<p><strong>I translated the whole game on a Mac, sealed it, and put it on the phone.</strong> No tricks needed, because the iPhone sees it as a normal app.</p>
 <p><img src="/blog/images/palworld-iphone/px-sign-first.svg" alt="Pixel art: code leaves a Mac, passes through a signing machine and is accepted by the phone" loading="lazy"></p>
 <p><img src="/blog/images/palworld-iphone/pipeline.svg" alt="The pipeline: the game's files are translated by FEX on a Mac, joined, signed and run on the iPhone. Code nobody translated yet is recorded and goes into the next build." loading="lazy"></p>
 <p><strong>The hard part is finding all the code.</strong> A game isn&#39;t read front to back like a book. It jumps around, and it decides some jumps only while it&#39;s running. If it jumps somewhere I didn&#39;t translate, it stops.</p>
-<p>One example: the game keeps lists like &quot;if the item is a sword go here, a bow go there&quot;. You can&#39;t tell where it will go until it picks. So I read the lists themselves.</p>
+<p>One example: the game keeps lists that say things like &quot;if the item is a sword, go here; if it&#39;s a bow, go there&quot;. You can&#39;t tell where it will go until it picks. So I read the lists themselves.</p>
 <p><img src="/blog/images/palworld-iphone/jump-table.svg" alt="A jump table is a list: sword leads to the sword code, bow to the bow code, and so on. The game picks one entry at the last moment, so the translator reads the list itself." loading="lazy"></p>
 <p>For everything else: play the game, write down what was missing, rebuild, repeat.</p>
 <details>
@@ -130,7 +130,7 @@
 <p><img src="/blog/images/palworld-iphone/steam-start.svg" alt="How the game starts: you sign in with Valve's client, Steam checks ownership, Steam's wrapper unpacks the game code, the game starts. Nothing is removed, patched or faked." loading="lazy"></p>
 <h2 id="what-broke">What broke</h2>
 <p><strong>Sealed code can&#39;t fix itself.</strong> A JIT keeps improving its translation while you play. Mine is frozen once it&#39;s sealed, so every fix has to happen on the Mac first.</p>
-<p>In practice the game kept taking slow detours where a JIT would have fixed the road after the first trip.</p>
+<p>So the game kept taking the same slow detours, where a JIT would have fixed the road after the first trip.</p>
 <p><img src="/blog/images/palworld-iphone/detour.svg" alt="Before the fix every visit took a slow detour through the operating system, 6.5 million times in one test run. After fixing on the Mac the path is straight and 10 detours are left." loading="lazy"></p>
 <p>Fixing those on the Mac cut the wait from opening the app to the menu from 77 seconds to 29.</p>
 <p><img src="/blog/images/palworld-iphone/build-time-fixes.svg" alt="Before and after: first frame 42 to 9 seconds, launch to menu 77 to 29 seconds, main menu 28 to 60 fps" loading="lazy"></p>
@@ -140,11 +140,11 @@
 <p><strong>Jumps.</strong> A JIT rewrites a jump to go straight to its target the first time it&#39;s used. Mine all queued at one lock, on every core. Joining the jumps before signing fixed it.</p>
 </details><h2 id="so-did-it-work">So did it work?</h2>
 <p><strong>Yes. You open the app and end up in the world, with no JIT, VPN or debugger.</strong></p>
-<p>We kept the agent on for about 95 hours. About 31 of them were active work. The rest was waiting for tests, or now and then waiting for me.</p>
+<p>I kept the agent on for about 95 hours. About 31 of them were active work. The rest was waiting for tests, or now and then waiting for me.</p>
 <p>I used the iPhone 16 Pro Max for almost all of it for one reason: it could stay plugged into the Mac, so the agent could build, install, test and try again by itself while I walked away or slept.</p>
 <p><img src="/blog/images/palworld-iphone/timeline.svg" alt="Timeline from 24 to 28 December: Madeira with JIT, first signed code, first game frame, title screen, in the world, 42.7 fps and frame generation" loading="lazy"></p>
 <p><em>Times are US Eastern, from the work session&#39;s timestamps.</em></p>
-<p><strong>Then I made it faster, and the slow part wasn&#39;t what I expected.</strong> The first walk around ran at 17.6 fps. I assumed my translation was slow. I measured, and it wasn&#39;t. Drawing the picture was.</p>
+<p><strong>Then I made it faster, but the slow part wasn&#39;t what I expected.</strong> The first walk around ran at 17.6 fps. I assumed my translation was slow. I measured, and it wasn&#39;t. Drawing the picture was.</p>
 <p>So I worked on the drawing:</p>
 <ul>
 <li>Far-away ground was being drawn with close-up detail. Now it isn&#39;t.</li>
@@ -178,7 +178,7 @@
 <p><strong>It isn&#39;t 60 real fps.</strong> Drawing one picture takes too long for that in a normal scene.</p>
 <p><strong>Crowds sit at about 30 real fps.</strong> I built a test world with 20 times the wild Pals (the game&#39;s creatures). There the problem flips. Drawing is fine, but the game&#39;s thinking can&#39;t keep up, because most of it runs in a single lane and can&#39;t spread across the chip.</p>
 <p><img src="/blog/images/palworld-iphone/main-thread.svg" alt="In a crowd the main thread is busy about 90 percent of the time while the graphics chip is busy 39 percent and waits the rest" loading="lazy"></p>
-<p>I spent most of a day on that and gained about 1 fps. I haven&#39;t solved it.</p>
+<p>I spent most of a day trying to speed up the game&#39;s thinking, including testing its hidden speed settings, and gained about 1 fps. I haven&#39;t solved it.</p>
 <p><strong>Stutters.</strong> The game pauses for a moment when you walk into a new area or see something for the first time. Opening the bag is slow too. One cause is found and half fixed: every 30 seconds the game saves, and each file it opened took about 100 times longer than it should. The other causes are still open.</p>
 <p><img src="/blog/images/palworld-iphone/stutter.svg" alt="A stutter: the picture moves smoothly, pauses once when you walk into a new area, then moves smoothly again." loading="lazy"></p>
 <p><em>An illustration, not a measurement.</em></p>
@@ -210,7 +210,7 @@
 <p><img src="/blog/images/palworld-iphone/on-off-tests.png" alt="What each graphics change saved in milliseconds per frame, with uncertainty" loading="lazy"></p>
 <p><em>Each bar is one run with the change switched on and off repeatedly. iPhone 16 Pro Max, Low settings.</em></p>
 <p>A lot of ideas did nothing. Telling iOS the app is a game: nothing. Skipping hidden shapes: 0.7 ms at best. Capping at 30 fps to stay cool: steadier, but it heated up just as fast.</p>
-</details><h2 id="to-conclude">To conclude</h2>
+</details><h2 id="in-conclusion">In conclusion</h2>
 <p>Translating a PC game while you play is the easy way, and an iPhone only allows it through a workaround. Translating the whole game first gets rid of the workaround. The price is a lot of work on the Mac beforehand.</p>
 <p>It runs. On an iPhone 16 Pro Max at Low settings: about 42 real fps in a quiet spot, about 30 in a crowd, and about 60 on screen with made-up frames in between. It also runs on the iPhone Duo. It isn&#39;t finished.</p>
 <h2 id="make-your-own">Make your own</h2>
@@ -222,7 +222,7 @@
 <li><strong>Write your own skill.</strong> The repo has instructions for AI coding agents: how to add a game, what to measure, what to speed up, how to test on a phone safely. If you learn something new, add it or write a new one.</li>
 <li><strong>Send it back.</strong> A new game, a fix, a skill, or just &quot;it starts and then stops at the title screen&quot;. All of it helps the next person. Start with <a href="https://github.com/sidpremkumar/nojit/blob/main/CONTRIBUTING.md">CONTRIBUTING.md</a>.</li>
 </ul>
-<p>It&#39;s rough. You need a Mac, Xcode and your own copy of the game, and getting a new game to build takes real work. If you try one, I&#39;d love to hear how it went! Feel free to open a pull request with any new learnings 🙂</p>
+<p>It still has rough edges. You need a Mac, Xcode and your own copy of the game, and getting a new game to build takes real work. If you try one, I&#39;d love to hear how it went! Feel free to open a pull request with any new learnings 🙂</p>
         </div>
       </article>
   </main>
