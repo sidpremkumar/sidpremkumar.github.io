@@ -121,7 +121,7 @@ I had assumed that an early packet is just thrown away, and the next one gets in
 
 <figure class="demo" data-demo="race"><noscript>This interactive figure needs JavaScript. If the Mac waits before sending, the iPhone's packet leaves first and the hole works.</noscript></figure>
 
-*An illustration, not a measurement. It assumes the Mac's packet takes 40 ms to arrive.*
+*An illustration, not a measurement. It assumes the Mac's packet takes 40 ms to arrive. The time scale is stretched at the start so you can see the short waits.*
 
 **So now the Mac waits.** First by 450 ms, then 600. One try still failed because the "I'm sending now" message got stuck behind another one for 2.1 seconds, so that message now skips the line.
 

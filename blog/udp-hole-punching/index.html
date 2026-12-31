@@ -22,8 +22,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta property="article:published_time" content="2026-12-31">
   <meta property="article:modified_time" content="2026-12-31">
-  <link rel="stylesheet" href="/blog/udp-hole-punching/demo.css?v=af94d96d">
-  <script src="/blog/udp-hole-punching/demo.js?v=31952376" defer></script>
+  <link rel="stylesheet" href="/blog/udp-hole-punching/demo.css?v=cd17d73a">
+  <script src="/blog/udp-hole-punching/demo.js?v=c86d004f" defer></script>
   <link rel="stylesheet" href="/blog/style.css?v=71d7e3c3">
   <script type="application/ld+json">
 {
@@ -114,7 +114,7 @@
 <p><strong>Then I sent from both sides, and it still failed.</strong> On 23 December I logged 16 tries, from a plane&#39;s Wi-Fi and from a hotel&#39;s, and none of them worked. My first theory was that the networks were changing the port each time. I tested the hotel&#39;s, and it wasn&#39;t.</p>
 <p>What the logs did show was that nothing from the Mac ever reached the iPhone. The Mac was sending the moment it announced its address. So its packet got to the iPhone&#39;s router before the iPhone had sent anything.</p>
 <p>I had assumed that an early packet is just thrown away, and the next one gets in. On that network, going first seemed to spoil it.</p>
-<figure class="demo" data-demo="race"><noscript>This interactive figure needs JavaScript. If the Mac waits before sending, the iPhone's packet leaves first and the hole works.</noscript></figure><p><em>An illustration, not a measurement. It assumes the Mac&#39;s packet takes 40 ms to arrive.</em></p>
+<figure class="demo" data-demo="race"><noscript>This interactive figure needs JavaScript. If the Mac waits before sending, the iPhone's packet leaves first and the hole works.</noscript></figure><p><em>An illustration, not a measurement. It assumes the Mac&#39;s packet takes 40 ms to arrive. The time scale is stretched at the start so you can see the short waits.</em></p>
 <p><strong>So now the Mac waits.</strong> First by 450 ms, then 600. One try still failed because the &quot;I&#39;m sending now&quot; message got stuck behind another one for 2.1 seconds, so that message now skips the line.</p>
 <p>The next morning, on the same hotel Wi-Fi, the app moved from the server to a direct path 19 times. By the end of the day it was 55. (Those are moves, not separate sessions. Some of them were one session going back and forth on bad Wi-Fi, which I had to fix next.)</p>
 <details>
