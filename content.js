@@ -144,6 +144,16 @@ window.SITE_CONTENT = {
      image: "..." to override, or repo: null for a plain tile. */
   projects: [
     {
+      name: "nojit",
+      repo: "sidpremkumar/nojit",
+      image: "/blog/images/palworld-iphone/px-banner.png",
+      url: "https://github.com/sidpremkumar/nojit",
+      description:
+        "Run Windows PC games on iPhone without JIT, by translating them ahead of time on a Mac.",
+      lang: "C",
+      stars: "4",
+    },
+    {
       name: "bcommit",
       repo: "sidpremkumar/bcommit",
       url: "https://github.com/sidpremkumar/bcommit",

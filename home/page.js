@@ -17,7 +17,7 @@ const ico = (id) => {
 
 const LOGOS = JSON.parse(file("logos.json")); // from simple-icons (CC0)
 const POST_ICONS = { "palworld": "own/phone", "moving-fast": "pix/heart", "next-calculators": "ui/calc", "terraform-cloud": "ui/command", gzip: "ui/file", "nat-gateway": "ui/home", "custom-eval": "ui/display", observe: "chat/search", animations: "ui/playKey", hallucinations: "ui/moon", "api-providers": "ui/contrast", cheapest: "chat/money", llama: "ui/desktop" };
-const REPO_ICONS = { bcommit: "ui/pr", BetterTabbing: "ui/winDisplay", BetterDraw: "chat/tool", BetterPasting: "pix/clipboard", terraprem: "ui/command", "mta-dashboard": "pix/clock", Optimodel: "ui/lock", pd2slack: "chat/reminder", HNews: "ui/app", Sync2Jira: "ui/task", Fancy: "ui/music", "Woof-Are-You": "pix/heart" };
+const REPO_ICONS = { nojit: "own/phone", bcommit: "ui/pr", BetterTabbing: "ui/winDisplay", BetterDraw: "chat/tool", BetterPasting: "pix/clipboard", terraprem: "ui/command", "mta-dashboard": "pix/clock", Optimodel: "ui/lock", pd2slack: "chat/reminder", HNews: "ui/app", Sync2Jira: "ui/task", Fancy: "ui/music", "Woof-Are-You": "pix/heart" };
 const STOPS = [["Delhi", "Where I'm from"], ["Mumbai", "Moved down the coast"], ["Boston", "Then to the US"], ["New York", "Down to the city"], ["San Francisco", "Out west for a bit"], ["New York", "And back home"]];
 
 module.exports = function page({ C, R, activity, jsonld, relme, site }) {
