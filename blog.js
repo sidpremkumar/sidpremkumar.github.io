@@ -106,7 +106,7 @@ function readPosts(root, site) {
 }
 
 /* ---------------- pages ---------------- */
-function page(site, { title, description, url, image, type, jsonld, head = "", main }) {
+function page(site, { title, description, url, image, type, jsonld, head = "", main, unlisted }) {
   const img = image ? new URL(image, site).href : `${site}/images/share-card.png`;
   return `<!doctype html>
 <html lang="en">
@@ -117,7 +117,7 @@ ${GENERATED}
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <meta name="author" content="Sid Premkumar">
-  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="robots" content="${unlisted ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1"}">
   <link rel="canonical" href="${url}">
   <link rel="alternate" type="application/rss+xml" title="${esc(BLOG_TITLE)}" href="${site}/blog/feed.xml">
   <link rel="icon" type="image/png" href="/images/icon.png">
@@ -204,14 +204,25 @@ ${elsewhere}
   });
 }
 
-function postPage(site, p) {
+// A post can bring its own demo.css and demo.js, in blog/<slug>/. Like CSS_VERSION,
+// the hash keeps a cached old copy from being used with a new page.
+function demoFile(root, p, name) {
+  const file = path.join(root, "blog", p.slug, name);
+  if (!fs.existsSync(file)) return "";
+  const v = require("crypto").createHash("sha256").update(fs.readFileSync(file)).digest("hex").slice(0, 8);
+  const url = `${p.path}${name}?v=${v}`;
+  return name.endsWith(".css") ? `\n  <link rel="stylesheet" href="${url}">` : `\n  <script src="${url}" defer></script>`;
+}
+
+function postPage(root, site, p) {
   return page(site, {
+    unlisted: p.unlisted === "true",
     title: `${p.title} · Sid Premkumar`,
     description: p.description,
     url: p.url,
     image: p.image,
     type: "article",
-    head: `\n  <meta property="article:published_time" content="${p.date}">\n  <meta property="article:modified_time" content="${p.updated || p.date}">`,
+    head: `\n  <meta property="article:published_time" content="${p.date}">\n  <meta property="article:modified_time" content="${p.updated || p.date}">${demoFile(root, p, "demo.css")}${demoFile(root, p, "demo.js")}`,
     jsonld: {
       "@type": "BlogPosting",
       "@id": `${p.url}#post`,
@@ -228,7 +239,7 @@ function postPage(site, p) {
     main: `      <article>
         <a class="back" href="/blog/">← All posts</a>
         <h1>${esc(p.title)}</h1>
-        <div class="meta">Sid Premkumar · <time datetime="${p.date}">${longDate(p.date)}</time> · ${p.minutes} min read${
+        <div class="meta">${p.unlisted === "true" ? "Draft · " : ""}Sid Premkumar · <time datetime="${p.date}">${longDate(p.date)}</time> · ${p.minutes} min read${
           p.updated ? ` · Updated <time datetime="${p.updated}">${longDate(p.updated)}</time>` : ""
         }</div>
 ${p.image ? `        <img class="cover" src="${esc(p.image)}" alt="">\n` : ""}        <div class="prose">
@@ -281,8 +292,10 @@ function postsScript(site, posts) {
 
 function build(root, site, C) {
   const out = path.join(root, "blog");
-  const posts = readPosts(root, site);
-  const slugs = new Set(posts.map((p) => p.slug));
+  const pages = readPosts(root, site);
+  const slugs = new Set(pages.map((p) => p.slug));
+  // Unlisted posts get a page and nothing else: not the blog home, feed, sitemap or main site.
+  const posts = pages.filter((p) => p.unlisted !== "true");
 
   // Drop pages whose post was renamed, removed or turned back into a draft.
   for (const d of fs.readdirSync(out, { withFileTypes: true })) {
@@ -292,9 +305,9 @@ function build(root, site, C) {
   }
 
   fs.writeFileSync(path.join(out, "index.html"), homePage(site, C, posts));
-  for (const p of posts) {
+  for (const p of pages) {
     fs.mkdirSync(path.join(out, p.slug), { recursive: true });
-    fs.writeFileSync(path.join(out, p.slug, "index.html"), postPage(site, p));
+    fs.writeFileSync(path.join(out, p.slug, "index.html"), postPage(root, site, p));
   }
   fs.writeFileSync(path.join(out, "feed.xml"), feed(site, posts));
   const script = postsScript(site, posts);
